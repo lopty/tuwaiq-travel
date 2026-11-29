@@ -1,3 +1,5 @@
+import { ArticleLinks } from './ArticleLinks';
+
 export interface ArticleSection {
   heading: string;
   paragraphs: string[];
@@ -19,7 +21,7 @@ export function ArticleBody({ sections }: { sections: ArticleSection[] }) {
           </h2>
           <div className="mt-4 space-y-5 text-[16px] sm:text-[17px] leading-[1.8] text-[#2F3440]">
             {sec.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
+              <p key={p}><ArticleLinks text={p}/></p>
             ))}
           </div>
           {sec.list && sec.list.length > 0 && (
@@ -27,7 +29,7 @@ export function ArticleBody({ sections }: { sections: ArticleSection[] }) {
               {sec.list.map((item) => (
                 <li key={item} className="flex gap-3 text-[16px] sm:text-[17px] leading-[1.7] text-[#2F3440]">
                   <span className="mt-[11px] w-1.5 h-1.5 rounded-full bg-[#C31A20] shrink-0" aria-hidden="true" />
-                  <span>{item}</span>
+                  <span><ArticleLinks text={item}/></span>
                 </li>
               ))}
             </ul>

@@ -1,0 +1,2 @@
+import { Fragment } from 'react';
+export function ArticleLinks({text}:{text:string}){const pieces=text.split(/(\[[^\]]+\]\((?:https?:\/\/|\/|#)[^\s)]+\))/g);return <>{pieces.map((part,i)=>{const m=/^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);return m?<a key={i} href={m[2]} className="underline underline-offset-4 text-[#9d181d]" {...(/^https?:/.test(m[2])?{target:'_blank',rel:'noopener noreferrer'}:{})}>{m[1]}</a>:<Fragment key={i}>{part}</Fragment>;})}</>;}

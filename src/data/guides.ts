@@ -1,4 +1,5 @@
 import type { PackageFaq } from './packages';
+import israCenceGuides from './isra-cence-guides.json';
 import { GUIDE_BODIES_1 } from './guideBodies1';
 import { GUIDE_BODIES_2 } from './guideBodies2';
 
@@ -24,6 +25,7 @@ export interface GuideArticle {
 }
 
 export const GUIDES: GuideArticle[] = [
+  ...(israCenceGuides as GuideArticle[]),
   {
     slug: 'visa-requirements-uae-residents-georgia-azerbaijan-armenia-uzbekistan',
     url: '/guides/visa-requirements-uae-residents-georgia-azerbaijan-armenia-uzbekistan/',
