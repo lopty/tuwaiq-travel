@@ -1,9 +1,13 @@
 /*
- * Lead capture for static sites (shared by tuwaiq.ae and albaselrealestate.ae).
+ * Lead capture for static sites (shared by tuwaiq.ae, albaselrealestate.ae and nxtstar.ae).
  *
  * Any WhatsApp link on the page first opens a short form (name and phone required).
  * The details are saved as a row in the Google Sheet (via its Apps Script web app), then WhatsApp opens with the
- * visitor's details in the message. Phone links (tel:) are left alone.
+ * visitor's details in the message. Phone links (tel:) are left alone unless config sets gateCalls: true.
+ * Optional config wording: text: { eyebrow, title, subjectLabel }.
+ * Optional config formOnly: true: WhatsApp, call and email buttons only collect the lead. Nothing opens WhatsApp;
+ * the team assigns each lead in the CRM.
+ * No call is offered. WhatsApp appears only if the lead could not be saved, so it is not lost.
  *
  * Settings come from /leads/config.js (window.SITE_LEADS).
  * The form asks only for name, phone (required) and email. The clicked button's text, the service
@@ -19,6 +23,7 @@
   var QUEUE_KEY = 'site-leads-queue';
   var SENT_KEY = 'site-leads-sent';
   var ATTR_KEY = 'site-leads-attribution';
+  var formOnly = C.formOnly === true;
   // Google Apps Script web app URL.
   var configured = /^https:\/\/script\.google\.com\//.test(C.endpoint || '');
 
@@ -175,14 +180,16 @@
   }
 
   // Save without showing the form (for forms that already ask for name and phone).
+  // Returns a promise: true when the sheet confirmed the save (or it was a repeat within 30 minutes), false otherwise.
   function capture(fields, opts) {
     opts = opts || {};
     var f = Object.assign({}, fields);
     f.name = clean(f.name, 100);
     f.phone = clean(f.phone, 30);
     writeJson('localStorage', CONTACT_KEY, { name: f.name, phone: f.phone, email: clean(f.email, 200) });
-    if (!isDuplicate(f.phone, clean(f.subject, 300))) saveLead(buildRecord(f, opts.source || 'contact-form'));
-    if (opts.openWhatsApp !== false) openWhatsApp(waUrl(composeMessage(f, opts.waText)));
+    var result = isDuplicate(f.phone, clean(f.subject, 300)) ? Promise.resolve(true) : saveLead(buildRecord(f, opts.source || 'contact-form'));
+    if (opts.openWhatsApp !== false && !formOnly) openWhatsApp(waUrl(composeMessage(f, opts.waText)));
+    return result;
   }
 
   // ---------- Form dialog ----------
@@ -222,10 +229,11 @@
     privacy.innerHTML = 'We keep these details so our team can follow up on your enquiry. We do not sell or share them.' +
       (C.privacyUrl ? ' <a href="' + C.privacyUrl + '">Privacy</a>' : '');
 
+    var T = C.text || {};
     form.append(
-      el('span', { class: 'sl-eyebrow', text: realEstate ? 'SPEAK WITH OUR PROPERTY TEAM' : 'YOUR NEXT TRIP STARTS HERE' }),
-      el('h2', { id: 'sl-title', text: realEstate ? 'A few details first.' : 'Your details, please.' }),
-      el('div', { class: 'sl-subject', hidden: '' }, [el('span', { text: realEstate ? 'Your enquiry' : 'You selected' }), el('strong', { 'data-sl-subject': '' })]),
+      el('span', { class: 'sl-eyebrow', text: T.eyebrow || (realEstate ? 'SPEAK WITH OUR PROPERTY TEAM' : 'YOUR NEXT TRIP STARTS HERE') }),
+      el('h2', { id: 'sl-title', text: T.title || (realEstate ? 'A few details first.' : 'Your details, please.') }),
+      el('div', { class: 'sl-subject', hidden: '' }, [el('span', { text: T.subjectLabel || (realEstate ? 'Your enquiry' : 'You selected') }), el('strong', { 'data-sl-subject': '' })]),
       field('sl-name', 'Your name', el('input', { id: 'sl-name', name: 'name', type: 'text', required: '', minlength: '2', maxlength: '100', autocomplete: 'name' })),
       field('sl-phone', 'Phone number', el('input', { id: 'sl-phone', name: 'phone', type: 'tel', required: '', maxlength: '30', autocomplete: 'tel', inputmode: 'tel' })),
       field('sl-email', 'Email (optional)', el('input', { id: 'sl-email', name: 'email', type: 'email', maxlength: '200', autocomplete: 'email' })),
@@ -287,6 +295,9 @@
     if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) { showError('Please check your email address.'); form.querySelector('#sl-email').focus(); return; }
     showError('');
 
+    // With no WhatsApp step, keep what the page had already written for the visitor (trip details, choices).
+    if (formOnly && !f.notes && state.waText) f.notes = cleanMultiline(state.waText, 2000);
+
     writeJson('localStorage', CONTACT_KEY, { name: f.name, phone: f.phone, email: f.email });
     var savedLead = saveLead(buildRecord(f, state.source));
 
@@ -306,24 +317,36 @@
 
     var status = done.querySelector('[data-sl-done-text]');
     status.setAttribute('role', 'status');
-    status.textContent = 'Saving your enquiry. You can choose WhatsApp or call below.';
+    status.textContent = formOnly ? 'Sending your request...' : 'Saving your enquiry. You can choose WhatsApp or call below.';
     waBtn.querySelector('span').textContent = 'Continue on WhatsApp';
-    tel.hidden = false;
+    // The CSS gives these buttons a display value, so hide them through style as well as the attribute.
+    var showDirect = function (show) {
+      [[waBtn, show], [tel, show && !formOnly]].forEach(function (p) { p[0].hidden = !p[1]; p[0].style.display = p[1] ? '' : 'none'; });
+    };
+    showDirect(!formOnly);
     form.hidden = true;
     done.hidden = false;
     dialog.scrollTop = 0;
-    waBtn.focus();
+    (formOnly ? done.querySelector('[data-sl-close]') : waBtn).focus();
     var currentSubmission = {};
     state.submission = currentSubmission;
+    var failed = function () {
+      showDirect(true);
+      status.textContent = formOnly
+        ? 'We could not confirm your request was saved. Please send it on WhatsApp instead.'
+        : 'We could not confirm your enquiry was saved. Please send it on WhatsApp or call us.';
+    };
     var timer = setTimeout(function () {
-      if (state.submission === currentSubmission) status.textContent = 'We have not confirmed receipt yet. Please send your enquiry on WhatsApp or call us.';
-    }, 10000);
+      if (state.submission === currentSubmission) failed();
+    }, formOnly ? 20000 : 10000);
     savedLead.then(function (saved) {
       clearTimeout(timer);
       if (state.submission !== currentSubmission) return;
-      status.textContent = saved
-        ? 'Your enquiry has been saved. How would you like to contact us?'
-        : 'We could not confirm your enquiry was saved. Please continue on WhatsApp and press Send, or call us.';
+      if (!saved) { failed(); return; }
+      showDirect(!formOnly);
+      status.textContent = formOnly
+        ? 'We have your request. A member of our team will call you shortly.'
+        : 'Your enquiry has been saved. How would you like to contact us?';
     });
   }
 
@@ -341,7 +364,7 @@
       telDisplay: clean(opts.telDisplay, 30)
     };
     form.reset();
-    form.querySelector('[data-sl-submit]').innerHTML = '<span>' + (state.choose ? 'Continue' : 'Continue to WhatsApp') +
+    form.querySelector('[data-sl-submit]').innerHTML = '<span>' + (formOnly ? 'Send my request' : state.choose ? 'Continue' : 'Continue to WhatsApp') +
       '</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     form.hidden = false;
     dialog.querySelector('.sl-done').hidden = true;
@@ -398,6 +421,30 @@
         notes: ds.leadNotes || ''
       }
     });
+  });
+
+  // Optional (config gateCalls: true): phone links also ask for details first, then offer the call.
+  if (C.gateCalls || formOnly) document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (!a || a.hasAttribute('data-lead-skip') || a.closest('.sl-dialog')) return;
+    e.preventDefault();
+    var number = decodeURIComponent(a.getAttribute('href').slice(4)).replace(/[^\d+]/g, '');
+    open({
+      subject: a.getAttribute('data-lead-subject') || '',
+      source: a.getAttribute('data-lead-source') || buttonLabel(a, 'Call button'),
+      tel: number,
+      telDisplay: clean(a.textContent, 30).match(/[+\d][\d\s-]{6,}/) ? clean(a.textContent, 30).match(/[+\d][\d\s-]{6,}/)[0] : number
+    });
+  });
+
+  // formOnly: email links collect the lead too.
+  if (formOnly) document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a || a.hasAttribute('data-lead-skip') || a.closest('.sl-dialog')) return;
+    e.preventDefault();
+    open({ subject: a.getAttribute('data-lead-subject') || '', source: a.getAttribute('data-lead-source') || 'Email link' });
   });
 
   // Buttons can open the form directly: <button data-lead-open data-lead-subject="...">

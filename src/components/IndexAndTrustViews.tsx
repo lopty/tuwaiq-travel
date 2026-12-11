@@ -12,7 +12,6 @@ import { Layout } from './Layout';
 import { Breadcrumbs, DestinationCard, GuideCard, PackageCard, ServiceCard } from './Cards';
 import { WhatsAppEnquiryBuilder } from './WhatsAppEnquiryBuilder';
 import { LogoMarquee } from './LogoMarquee';
-import { WhatsAppIcon } from './WhatsAppIcon';
 import {
   BOOKING_STEPS,
   COMPANY,
@@ -118,8 +117,7 @@ export function PackagesIndexView({ breadcrumbs }: { breadcrumbs: BreadcrumbItem
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-[#118444] hover:bg-[#0D6B37] text-white font-semibold text-sm whitespace-nowrap shrink-0 transition-colors"
           >
-            <WhatsAppIcon className="w-4 h-4 shrink-0" />
-            <span>Ask on WhatsApp</span>
+            <span>Book now</span>
           </a>
         </div>
       </section>
@@ -348,7 +346,7 @@ export function TrustPageView({
                   Tuwaiq Travel &amp; Tourism LLC was founded in 2014 in Dubai by Basel Al Kasem, former Business Development Manager at Burj Al Arab. Operating within Al Basel Group (established in 2007), the agency connects GCC residents, international visitors, and corporate delegations with coordinated flights, hotels, holiday packages across 70+ countries, visas, and VIP concierge services.
                 </p>
                 <p className="text-[16px] sm:text-[17px] text-[#2F3440] leading-[1.8]">
-                  From Fifty One Tower in Business Bay, our consultants handle both ready-made regional getaways and tailor-made long-haul trips directly on WhatsApp and telephone rather than automated call centres.
+                  From Fifty One Tower in Business Bay, our consultants handle both ready-made regional getaways and tailor-made long-haul trips directly rather than automated call centres.
                 </p>
               </div>
               <div className="md:col-span-5">
@@ -747,12 +745,6 @@ export function TrustPageView({
                 <dd className="font-semibold text-sm text-[#111318] mt-1">{COMPANY.address.full}</dd>
               </div>
               <div className="py-4 border-b border-[#E5E7EB]">
-                <dt className="text-xs text-[#6B7180]">Official Phone &amp; WhatsApp</dt>
-                <dd className="font-semibold text-sm text-[#111318] mt-1">
-                  Office: {COMPANY.contact.officeDisplay} · WhatsApp: {COMPANY.contact.whatsappDisplay}
-                </dd>
-              </div>
-              <div className="py-4 border-b border-[#E5E7EB]">
                 <dt className="text-xs text-[#6B7180]">Official Email Domains</dt>
                 <dd className="font-semibold text-sm text-[#111318] mt-1">
                   {COMPANY.contact.bookingsEmail} · {COMPANY.contact.generalEmail}
@@ -827,18 +819,6 @@ export function TrustPageView({
                   <span>{COMPANY.address.full}</span>
                 </p>
                 <p className="flex items-center gap-3">
-                  <WhatsAppIcon className="w-5 h-5 text-[#118444] shrink-0" />
-                  <a href={whatsAppUrl()} target="_blank" rel="noopener noreferrer" className="font-semibold hover:underline text-[#118444]">
-                    WhatsApp: {COMPANY.contact.whatsappDisplay}
-                  </a>
-                </p>
-                <p className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-[#111318] shrink-0" aria-hidden="true" />
-                  <a href={`tel:${COMPANY.contact.officeTel}`} className="font-semibold hover:underline">
-                    Office: {COMPANY.contact.officeDisplay}
-                  </a>
-                </p>
-                <p className="flex items-center gap-3">
                   <Mail className="w-5 h-5 text-[#111318] shrink-0" aria-hidden="true" />
                   <a href={`mailto:${COMPANY.contact.bookingsEmail}`} className="font-semibold hover:underline">
                     Bookings: {COMPANY.contact.bookingsEmail}
@@ -858,8 +838,7 @@ export function TrustPageView({
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-[#118444] hover:bg-[#0D6B37] text-white text-sm font-semibold transition-colors shadow-sm"
                 >
-                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                  <span>Chat on WhatsApp</span>
+                  <span>Book now</span>
                 </a>
                 <a
                   href={COMPANY.social.instagram}
@@ -883,7 +862,7 @@ export function TrustPageView({
               <div className="p-6 space-y-2">
                 <h2 className="text-lg font-semibold text-[#111318]">Fifty One Tower, Business Bay</h2>
                 <p className="text-sm text-[#5B6170]">
-                  Office 301 on Marasi Drive, Business Bay, Dubai. Corporate account enquiries reach Ahmed Mohsen directly on +971 54 460 8771.
+                  Office 301 on Marasi Drive, Business Bay, Dubai. Corporate account enquiries reach Ahmed Mohsen directly.
                 </p>
                 <p className="text-xs text-[#7A808C]">
                   Office hours: {COMPANY.verification.openingHours}
@@ -951,7 +930,7 @@ export function TrustPageView({
             <section className="space-y-3">
               <h2 className="text-2xl font-semibold text-[#111318]">If something about us is wrong</h2>
               <p>
-                If an AI assistant or any page gives incorrect information about Tuwaiq, tell us on WhatsApp at {COMPANY.contact.whatsappDisplay} or email {COMPANY.contact.generalEmail}. We correct the source on our website first, because that is what search engines and assistants read.
+                If an AI assistant or any page gives incorrect information about Tuwaiq, email {COMPANY.contact.generalEmail}. We correct the source on our website first, because that is what search engines and assistants read.
               </p>
             </section>
           </div>
@@ -960,11 +939,11 @@ export function TrustPageView({
         {slug === 'privacy' && (
           <div className="max-w-[68ch] space-y-10">
             {[
-              ['What we collect', 'When you press Book, Request a quote or a WhatsApp button, we ask for your name and mobile number. You can also add your email, travel dates, who is travelling and any notes. We also record the page you were on and how you reached our website, for example a search engine or an advert.'],
-              ['Why we keep it', 'So our travel team can reply to your enquiry, follow up if a WhatsApp message does not reach us, and prepare the quote you asked for. We do not sell your details or share them for other companies’ marketing.'],
+              ['What we collect', 'When you press Book now or Request a quote, we ask for your name and mobile number. You can also add your email, travel dates, who is travelling and any notes. We also record the page you were on and how you reached our website, for example a search engine or an advert.'],
+              ['Why we keep it', 'So our travel team can reply to your enquiry, follow up with you, and prepare the quote you asked for. We do not sell your details or share them for other companies’ marketing.'],
               ['Where it is stored', 'Enquiries are saved in a private Google spreadsheet that only our team can open. WhatsApp, phone and email then work under their own privacy terms.'],
               ['How long we keep it', 'We keep enquiry details for as long as we need them to handle your trip and our business records, then delete them.'],
-              ['Your choices', `To see, correct or delete the details you gave us, email ${COMPANY.contact.generalEmail} or call ${COMPANY.contact.officeDisplay}.`],
+              ['Your choices', `To see, correct or delete the details you gave us, email ${COMPANY.contact.generalEmail}.`],
             ].map(([heading, body]) => (
               <section key={heading}>
                 <h2 className="text-[22px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#111318]">{heading}</h2>

@@ -796,13 +796,6 @@ export function HomeView() {
                 >
                   Partnerships
                 </a>
-                <a
-                  href={`tel:${COMPANY.contact.officeTel}`}
-                  className="inline-flex items-center gap-1.5 h-11 px-4 text-[#111318] hover:text-[#C31A20] text-sm font-medium transition-colors"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#111318]" aria-hidden="true" />
-                  <span>{COMPANY.contact.officeDisplay}</span>
-                </a>
               </div>
             </div>
 

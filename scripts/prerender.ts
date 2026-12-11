@@ -91,8 +91,7 @@ async function prerender() {
     '',
     '## Verified Contact & Office',
     `- Address: ${COMPANY.address.full}`,
-    `- WhatsApp & Mobile: ${COMPANY.contact.whatsappDisplay}`,
-    `- Office Phone: ${COMPANY.contact.officeDisplay}`,
+    `- Contact: use the Book now button on any page and the team calls back.`,
     `- Bookings Email: ${COMPANY.contact.bookingsEmail}`,
     `- General Email: ${COMPANY.contact.generalEmail}`,
     `- Instagram: ${COMPANY.social.instagram}`,
@@ -136,7 +135,7 @@ async function prerender() {
     `- [How We Build Trust in AI Search](${SITE_URL}/how-we-build-trust-in-ai-search/): our AI SEO and GEO approach, using Prezlo (https://prezlo.io) and guided by Lopty Pascal (https://loptypascal.com)`,
     ...GUIDES.map((g) => `- [${g.h1}](${SITE_URL}${g.url})`),
     '',
-    `Notes: Umrah pages enabled=${FEATURE_FLAGS.enableUmrahPages}. All packages start on WhatsApp or telephone; no online checkout.`,
+    `Notes: Umrah pages enabled=${FEATURE_FLAGS.enableUmrahPages}. All packages start with a request form; no online checkout.`,
   ].join('\n');
 
   fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsLines, 'utf-8');

@@ -29,7 +29,6 @@ export function buildTravelAgencySchema(): Record<string, unknown> {
     logo: `${SITE_URL}${COMPANY.logos.square}`,
     image: `${SITE_URL}/images/hero/dubai-skyline-twilight.webp`,
     foundingDate: String(COMPANY.foundedYear),
-    telephone: COMPANY.contact.officeTel,
     email: COMPANY.contact.bookingsEmail,
     address: {
       '@type': 'PostalAddress',
@@ -47,16 +46,8 @@ export function buildTravelAgencySchema(): Record<string, unknown> {
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        telephone: `+${COMPANY.contact.whatsappDigits}`,
         contactType: 'reservations',
         email: COMPANY.contact.bookingsEmail,
-        availableLanguage: ['English', 'Arabic'],
-      },
-      {
-        '@type': 'ContactPoint',
-        telephone: COMPANY.contact.officeTel,
-        contactType: 'customer service',
-        email: COMPANY.contact.generalEmail,
         availableLanguage: ['English', 'Arabic'],
       },
     ],

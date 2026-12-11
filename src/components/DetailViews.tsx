@@ -7,7 +7,6 @@ import { Breadcrumbs, FaqSection, GuideCard, PackageCard, StatChips } from './Ca
 import { CountryFlag } from './CountryFlag';
 import { WhatsAppEnquiryBuilder } from './WhatsAppEnquiryBuilder';
 import { ArticleBody } from './ArticleBody';
-import { WhatsAppIcon } from './WhatsAppIcon';
 import { COMPANY, FEATURE_FLAGS, HOTEL_SHOWCASE, whatsAppUrl } from '../data/siteConfig';
 import { getActivePackages } from '../data/routes';
 import type { BreadcrumbItem } from '../lib/seo';
@@ -118,8 +117,7 @@ export function ServiceDetailView({
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-2 h-11 px-4 rounded-full bg-[#118444] hover:bg-[#0D6B37] text-white text-xs font-semibold transition-colors"
                         >
-                          <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
-                          <span>Enquire on WhatsApp</span>
+                          <span>Book now</span>
                         </a>
                       </div>
                     </div>
@@ -208,19 +206,12 @@ export function ServiceDetailView({
 
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#ECEEF2] px-4 py-2.5 flex items-center gap-3">
         <a
-          href={`tel:${COMPANY.contact.officeTel}`}
-          className="h-11 px-4 rounded-full border border-[#D9DCE1] text-[#111318] text-xs font-semibold inline-flex items-center justify-center shrink-0"
-        >
-          Call Desk
-        </a>
-        <a
           href={whatsAppUrl(service.name)}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 h-11 px-5 rounded-full bg-[#118444] hover:bg-[#0D6B37] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
         >
-          <WhatsAppIcon className="w-4 h-4 shrink-0" />
-          <span>Book on WhatsApp</span>
+          <span>Book now</span>
         </a>
       </div>
     </Layout>
@@ -371,19 +362,12 @@ export function BuyerQueryView({
 
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#ECEEF2] px-4 py-2.5 flex items-center gap-3">
         <a
-          href={`tel:${COMPANY.contact.officeTel}`}
-          className="h-11 px-4 rounded-full border border-[#D9DCE1] text-[#111318] text-xs font-semibold inline-flex items-center justify-center shrink-0"
-        >
-          Call Desk
-        </a>
-        <a
           href={whatsAppUrl(page.whatsappSubject)}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 h-11 px-5 rounded-full bg-[#118444] hover:bg-[#0D6B37] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
         >
-          <WhatsAppIcon className="w-4 h-4 shrink-0" />
-          <span>Book on WhatsApp</span>
+          <span>Book now</span>
         </a>
       </div>
     </Layout>
@@ -490,8 +474,7 @@ export function GuideDetailView({
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-[#118444] hover:bg-[#0D6B37] text-white font-semibold text-sm whitespace-nowrap shrink-0 transition-colors"
           >
-            <WhatsAppIcon className="w-4 h-4 shrink-0" />
-            <span>Ask on WhatsApp</span>
+            <span>Book now</span>
           </a>
         </div>
       </article>

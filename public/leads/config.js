@@ -8,6 +8,7 @@ window.SITE_LEADS = {
   site: 'tuwaiq',
   siteName: 'Tuwaiq Travel',
   kind: 'travel',
+  formOnly: true, // contact buttons collect the lead; the team assigns it in the CRM
   whatsapp: '971544608771',
   greeting: 'Hi, I am from your website.',
   phoneDisplay: '+971 54 460 8771',

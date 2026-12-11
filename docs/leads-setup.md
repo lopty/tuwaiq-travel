@@ -51,3 +51,16 @@ After editing the script, use **Deploy > Manage deployments > Edit (pencil) > Ve
 ## Changing the password
 
 Edit `ADMIN_PASSWORD` in Script properties. It takes effect immediately; anyone signed in is asked to sign in again.
+
+## Najd Rent a Car and the ABRE CRM
+
+**Najd.** najdrentacar.com now uses the same Google Sheet and the same web app URL. Its leads land in a tab called **Najd Rent a Car**. After pasting the new script, use **Deploy > Manage deployments > Edit (pencil) > Version: New version > Deploy** (the URL stays the same), then deploy the Najd site. Both WhatsApp and phone buttons ask for name and phone first.
+
+**ABRE.** Every new lead is also sent to the ABRE CRM, which creates the branch (Tuwaiq Travel, Al Basel Real Estate, Najd Rent a Car) the first time that site sends a lead.
+
+1. On the ABRE server (Azure App Service > Environment variables) add `WEBSITE_LEADS_SECRET`: a random value of at least 16 characters. Redeploy ABRE.
+2. In the Google Sheet script (Project Settings > Script properties) add `ABRE_URL` (your ABRE address, no trailing slash) and `ABRE_SECRET` (the same value as above).
+3. To bring in the leads already in the sheet: in Apps Script choose `backfillToAbre` in the function list and click **Run**. It is safe to run twice, because people are matched by phone number.
+4. In ABRE: Leads. New enquiries arrive with stage New, the service in the contact's notes, and the branch set. Salespeople change the stage there. Non-admin users only see leads assigned to them, so assign each branch's leads (or make someone the branch's Branch Manager before the first lead arrives, and new leads go to them automatically).
+
+A repeat enquiry from the same phone number adds a line to that person's notes and does not create a second lead.

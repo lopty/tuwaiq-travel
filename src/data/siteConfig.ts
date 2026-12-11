@@ -141,7 +141,7 @@ export const LEADERSHIP: LeaderProfile[] = [
     name: 'Ahmed Mohsen',
     role: 'Business Development & Sales Contact',
     roleNote: 'Business Development Manager (final title pending confirmation)',
-    bio: 'Primary contact for corporate travel accounts, agency partnerships, group bookings, and holiday enquiries via +971 54 460 8771.',
+    bio: 'Primary contact for corporate travel accounts, agency partnerships, group bookings, and holiday enquiries.',
     highlights: [
       'Leads commercial partnerships and corporate travel solutions',
       'Direct WhatsApp and mobile desk for tailored proposals',
@@ -153,7 +153,7 @@ export const BOOKING_STEPS = [
   {
     step: 1,
     title: 'Tell us your plan',
-    description: 'Message us on WhatsApp, call or email with your dates, budget and who is travelling.',
+    description: 'Press Book now with your dates, budget and who is travelling.',
   },
   {
     step: 2,
@@ -168,7 +168,7 @@ export const BOOKING_STEPS = [
   {
     step: 4,
     title: 'Travel with support',
-    description: 'Our team stays on call on WhatsApp throughout your trip.',
+    description: 'Our team stays on call throughout your trip.',
   },
 ];
 

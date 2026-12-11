@@ -1,8 +1,11 @@
 /**
- * Website leads for Tuwaiq Travel and Al Basel Real Estate.
+ * Website leads for Tuwaiq Travel, Al Basel Real Estate and Najd Rent a Car.
  * Each website writes to its OWN tab in this spreadsheet:
  *   tuwaiq.ae             -> tab "Tuwaiq Travel"
  *   albaselrealestate.ae  -> tab "Al Basel Real Estate"
+ *   najdrentacar.com      -> tab "Najd Rent a Car"
+ * Every new lead is also sent to the ABRE CRM (see sendToAbre below). The sheet is saved first, so a CRM
+ * problem never loses a lead.
  * Each website's /admin/leads/ page can only read and update its own tab.
  *
  * Paste this into the Google Sheet: Extensions > Apps Script > Code.gs, then Deploy.
@@ -12,9 +15,11 @@
  *   ADMIN_PASSWORD_TUWAIQ   password for tuwaiq.ae/admin/leads/
  *   ADMIN_PASSWORD_ALBASEL  password for albaselrealestate.ae/admin/leads/
  *   ADMIN_PASSWORD          optional fallback, used for a site that has no password of its own
+ *   ABRE_URL                ABRE address, for example https://your-abre.azurewebsites.net (no trailing slash)
+ *   ABRE_SECRET             same value as WEBSITE_LEADS_SECRET on the ABRE server (16+ characters)
  */
 
-var SITE_TABS = { tuwaiq: 'Tuwaiq Travel', albasel: 'Al Basel Real Estate' };
+var SITE_TABS = { tuwaiq: 'Tuwaiq Travel', albasel: 'Al Basel Real Estate', najd: 'Najd Rent a Car' };
 var STATUSES = ['New', 'Contacted', 'Follow up', 'Booked / Closed', 'Not interested', 'Spam'];
 var COLUMNS = [
   'id', 'created_at', 'name', 'phone', 'email', 'subject', 'source', 'interest', 'timeframe',
@@ -114,7 +119,42 @@ function addLead(lead) {
   } finally {
     lock.releaseLock();
   }
+  sendToAbre(site, { name: name, phone: phone, email: text(lead.email, 'email'), subject: text(lead.subject, 'subject'),
+    source: text(lead.source, 'source'), interest: text(lead.interest, 'interest'), timeframe: text(lead.timeframe, 'timeframe'),
+    travellers: text(lead.travellers, 'travellers'), budget: text(lead.budget, 'budget'), notes: text(lead.notes, 'notes'),
+    page_url: text(lead.page_url, 'page_url'), channel: text(lead.channel, 'channel'), created_at: new Date().toISOString(), status: 'New' });
   return { ok: true };
+}
+
+// Sends one lead to the ABRE CRM. Never throws: the lead is already safe in the sheet.
+function sendToAbre(site, lead) {
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var url = props.getProperty('ABRE_URL'), secret = props.getProperty('ABRE_SECRET');
+    if (!url || !secret) return false;
+    var res = UrlFetchApp.fetch(url.replace(/\/+$/, '') + '/api/website-leads/intake', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { 'x-website-leads-secret': secret }, payload: JSON.stringify({ site: site, lead: lead })
+    });
+    return res.getResponseCode() === 200;
+  } catch (err) { return false; }
+}
+
+// Run this ONCE by hand (select backfillToAbre, click Run) to send every lead already in the sheets to ABRE.
+// Safe to run again: ABRE matches people by phone number and never duplicates them.
+function backfillToAbre() {
+  var sent = 0, failed = 0;
+  Object.keys(SITE_TABS).forEach(function (site) {
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SITE_TABS[site]);
+    if (!sh || sh.getLastRow() < 2) return;
+    sh.getRange(2, 1, sh.getLastRow() - 1, COLUMNS.length).getValues().forEach(function (r) {
+      if (!r[0]) return;
+      var o = {};
+      COLUMNS.forEach(function (c, i) { var v = r[i]; o[c] = v instanceof Date ? v.toISOString() : String(v).replace(/^'([=+\-@])/, '$1'); });
+      (sendToAbre(site, o) ? sent++ : failed++);
+    });
+  });
+  Logger.log('Sent to ABRE: ' + sent + ', failed: ' + failed);
 }
 
 function checkPassword(site, password) {

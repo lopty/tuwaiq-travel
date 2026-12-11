@@ -104,7 +104,7 @@ export const GENERAL_PACKAGES: TravelPackage[] = [
       { question: 'Do UAE residents need a visa for Georgia?', answer: 'Many UAE residents can enter Georgia visa-free depending on passport nationality and UAE residence validity, though rules change periodically. Check current requirements with our desk before departure.' },
       { question: 'Can we add a day trip to Gudauri and Kazbegi?', answer: 'Yes. We can add private or shared mountain excursions to Ananuri Fortress, Gudauri, and Gergeti Trinity Church in Kazbegi to your booking.' },
       { question: 'When is the best time to visit Tbilisi and Batumi?', answer: 'May through October brings mild green mountains and pleasant Black Sea weather, while December through March suits travellers seeking snow around Gudauri.' },
-      { question: 'How do I book this Georgia package with Tuwaiq Travel?', answer: 'Tap Book on WhatsApp to message +971 54 460 8771 with your travel dates and passenger count, and a Dubai consultant will confirm live flight and hotel availability.' },
+      { question: 'How do I book this Georgia package with Tuwaiq Travel?', answer: 'Tap Book now and send us your travel dates and passenger count, and a Dubai consultant will confirm live flight and hotel availability.' },
     ],
   },
   {
@@ -162,7 +162,7 @@ export const GENERAL_PACKAGES: TravelPackage[] = [
       { question: 'Can Tuwaiq Travel assist with my Azerbaijan eVisa?', answer: 'Yes, our visa desk handles ASAN eVisa checklists and guided submissions alongside your Baku holiday booking. Always check current requirements for your passport.' },
       { question: 'How far is Baku from Dubai by flight?', answer: 'Direct flights from the UAE to Baku take approximately 2 hours and 50 minutes, making it ideal for long weekends.' },
       { question: 'Are Halal food options easy to find in Baku?', answer: 'Yes, Azerbaijan offers widespread Halal dining, traditional kebabs, plov, and family-friendly restaurants throughout central Baku.' },
-      { question: 'Can I upgrade to a 5-star hotel or add Gabala tours?', answer: 'Yes. Send your dates on WhatsApp and we will quote 4-star and 5-star hotel options plus private transfers to Gabala or Shahdag.' },
+      { question: 'Can I upgrade to a 5-star hotel or add Gabala tours?', answer: 'Yes. Send your dates and we will quote 4-star and 5-star hotel options plus private transfers to Gabala or Shahdag.' },
     ],
   },
   {
@@ -219,7 +219,7 @@ export const GENERAL_PACKAGES: TravelPackage[] = [
       { question: 'Why is the Armenia package priced from AED 1,499?', answer: 'Yerevan offers excellent airfare value and comfortable central hotels, allowing Tuwaiq Travel to offer 4 nights with flights, breakfast, and transfers From AED 1,499 per person, based on two sharing.' },
       { question: 'Do UAE residents need a visa for Armenia?', answer: 'Eligibility for visa-free entry, visa on arrival, or eVisa depends on passport nationality. Always check current requirements before confirming tickets.' },
       { question: 'What is included in the 4N/5D Yerevan package?', answer: 'Return flights, 4 nights hotel stay on a bed-and-breakfast basis, and airport transfers in Yerevan are included.' },
-      { question: 'Can solo travellers or families of four book this package?', answer: 'Yes. The headline rate is based on two sharing; single-room supplements and family room configurations are quoted quickly on WhatsApp.' },
+      { question: 'Can solo travellers or families of four book this package?', answer: 'Yes. The headline rate is based on two sharing; single-room supplements and family room configurations are quoted quickly.' },
       { question: 'When can I see snow in Armenia?', answer: 'Tsaghkadzor ski slopes typically see snow from late December through February, while spring and autumn offer clear views of Mount Ararat.' },
     ],
   },
@@ -278,7 +278,7 @@ export const GENERAL_PACKAGES: TravelPackage[] = [
       { question: 'How much does the 4N/5D Uzbekistan holiday cost?', answer: 'Prices start From AED 1,999 per person, based on two sharing.' },
       { question: 'Is Uzbekistan a good destination for Muslim and family travellers?', answer: 'Yes, Halal food is standard across Uzbekistan, safety is high, and historic mosques, bazaars, and mountain cable cars appeal to all ages.' },
       { question: 'When is the weather best in Tashkent and Samarkand?', answer: 'April to June and September to November offer warm sunny days without peak summer heat or winter frost.' },
-      { question: 'Can Tuwaiq arrange private guided sightseeing in Uzbekistan?', answer: 'Yes, ask on WhatsApp for private English or Arabic-speaking guides and mountain transfers to Amirsoy and Charvak Lake.' },
+      { question: 'Can Tuwaiq arrange private guided sightseeing in Uzbekistan?', answer: 'Yes, ask for private English or Arabic-speaking guides and mountain transfers to Amirsoy and Charvak Lake.' },
     ],
   },
   {
@@ -392,7 +392,7 @@ export const GENERAL_PACKAGES: TravelPackage[] = [
     faqs: [
       { question: 'What is included in the AED 2,099 Istanbul package?', answer: 'The package is From AED 2,099 per person, based on two sharing, covering return flights, 4 nights hotel accommodation, daily breakfast, and airport transfers.' },
       { question: 'Which area in Istanbul is best for families or couples?', answer: 'Sultanahmet suits sightseeing on foot, while Taksim, Nisantasi, and Bosphorus-front districts suit shopping, dining, and modern hotels.' },
-      { question: 'Can I combine Istanbul with Cappadocia or Antalya?', answer: 'Yes. Message our Dubai team on WhatsApp to add domestic flights and hot-air balloon stays in Cappadocia or beach resorts in Antalya and Bodrum.' },
+      { question: 'Can I combine Istanbul with Cappadocia or Antalya?', answer: 'Yes. Message our Dubai team to add domestic flights and hot-air balloon stays in Cappadocia or beach resorts in Antalya and Bodrum.' },
       { question: 'Are Istanbul airport transfers included both ways?', answer: 'Yes, return airport pick-up and drop-off are included in the package price.' },
       { question: 'When is the most comfortable season for Istanbul?', answer: 'Spring (April to June) and autumn (September to November) offer crisp walking weather with fewer summer crowds.' },
     ],
@@ -454,7 +454,7 @@ export const GENERAL_PACKAGES: TravelPackage[] = [
       { question: 'What is included in the AED 2,699 Thailand package?', answer: 'The rate is From AED 2,699 per person, based on two sharing, including flights, 6 nights hotel stays, daily breakfast, and airport transfers.' },
       { question: 'Is Halal food easy to find in Phuket and Bangkok?', answer: 'Yes, both Phuket (especially around Patong, Kamala, and Bang Tao) and Bangkok (Nana, Pratunam, and Sukhumvit) have plenty of certified Halal restaurants.' },
       { question: 'When is peak dry season for Phuket?', answer: 'November through April brings bright skies and calm seas across Phuket, Krabi, and the Phi Phi islands.' },
-      { question: 'Can families request pool villas or connecting rooms?', answer: 'Yes. Message Tuwaiq Travel on WhatsApp for family suites, resort villas, and child pricing quotes.' },
+      { question: 'Can families request pool villas or connecting rooms?', answer: 'Yes. Message Tuwaiq Travel for family suites, resort villas, and child pricing quotes.' },
     ],
   },
   {
@@ -576,7 +576,7 @@ export const NATIONAL_DAY_OFFERS: TravelPackage[] = [
       { question: 'Does the AED 3,849 National Day rate include sightseeing?', answer: 'Yes, unlike standard packages, our National Day getaway includes flights, hotel, breakfast, transfers, and guided sightseeing in Gudauri, Kazbegi, Ananuri, Tbilisi, and Mtskheta.' },
       { question: 'Is there snow in Gudauri in early December?', answer: 'Early December typically brings crisp mountain air and early winter snow around Gudauri and Kazbegi, though exact snowfall varies by year.' },
       { question: 'What happens to this offer after 2 December 2026?', answer: 'Seats are strictly for the 2 December 2026 departure window and close once capacity is reached or departure passes.' },
-      { question: 'How do I reserve seats for my family?', answer: 'Tap Book on WhatsApp to send passenger names and room count to +971 54 460 8771 before National Day allocation sells out.' },
+      { question: 'How do I reserve seats for my family?', answer: 'Tap Book now to send us your room count before National Day allocation sells out.' },
     ],
   },
   {
@@ -696,7 +696,7 @@ export const NATIONAL_DAY_OFFERS: TravelPackage[] = [
       { question: 'What is the departure date and duration?', answer: 'The trip departs 2 December 2026 for 4 nights and 5 days.' },
       { question: 'How much does the National Day Armenia getaway cost?', answer: 'It is priced From AED 3,849 per person, based on two sharing.' },
       { question: 'Are flights and airport transfers included in AED 3,849?', answer: 'Yes, return flights, hotel stay, daily breakfast, airport transfers, and the scheduled sightseeing tours are included.' },
-      { question: 'How can I lock in limited National Day seats?', answer: 'Message Tuwaiq Travel on WhatsApp at +971 54 460 8771 with your passport details to confirm seats before the 2 December departure fills.' },
+      { question: 'How can I lock in limited National Day seats?', answer: 'Press Book now and send us your passport details to confirm seats before the 2 December departure fills.' },
     ],
   },
   {
@@ -754,9 +754,9 @@ export const NATIONAL_DAY_OFFERS: TravelPackage[] = [
     faqs: [
       { question: 'What makes the National Day Uzbekistan package different?', answer: 'Departing 2 December 2026, it bundles flights, 4 nights hotel, breakfast, transfers, a Tashkent city tour, and a mountain excursion to Amirsoy and Charvak Lake.' },
       { question: 'What is the price of the National Day Uzbekistan getaway?', answer: 'Prices start From AED 3,449 per person, based on two sharing.' },
-      { question: 'Can we visit Samarkand on the free day?', answer: 'Yes. Ask our consultants on WhatsApp to pre-book Afrosiyob bullet train tickets and a Samarkand guide for Day 4.' },
+      { question: 'Can we visit Samarkand on the free day?', answer: 'Yes. Ask our consultants to pre-book Afrosiyob bullet train tickets and a Samarkand guide for Day 4.' },
       { question: 'Is Halal food included or easy to find during the trip?', answer: 'Breakfast is included at your hotel, and Halal Uzbek cuisine is available everywhere in Tashkent and around Charvak.' },
-      { question: 'How quickly should we book for 2 December 2026?', answer: 'Because flights and hotel blocks for UAE National Day are limited, message us on WhatsApp as soon as your dates are confirmed.' },
+      { question: 'How quickly should we book for 2 December 2026?', answer: 'Because flights and hotel blocks for UAE National Day are limited, message us as soon as your dates are confirmed.' },
     ],
   },
 ];
@@ -813,7 +813,7 @@ export const UMRAH_PACKAGES: TravelPackage[] = [
       { question: 'Are Premium 4-star and Luxury 5-star options available?', answer: 'Yes, Premium (4-star) starts From AED 2,699 and Luxury (5-star) starts From AED 3,299 per person on two sharing.' },
       { question: 'Are Ziyarat tours or Madinah stays included?', answer: 'No, this 3-night Makkah package covers direct flights, Makkah hotel with breakfast, and airport transfers only.' },
       { question: 'What documents are required for Umrah from Dubai?', answer: 'Valid passport, UAE residency, and applicable Saudi Umrah visa or Nusuk registration. Check current requirements before travel.' },
-      { question: 'How do I enquire about Umrah dates?', answer: 'Message +971 54 460 8771 on WhatsApp with your preferred departure dates and room occupancy.' },
+      { question: 'How do I enquire about Umrah dates?', answer: 'Press Book now and send us your preferred departure dates and room occupancy.' },
     ],
   },
   {
@@ -842,7 +842,7 @@ export const UMRAH_PACKAGES: TravelPackage[] = [
     seoDescription: 'Premium 4-star 3-night Makkah Umrah package from AED 2,699 per person on two sharing with direct flight, breakfast, and airport transfers.',
     h1: 'Umrah 3 Nights Makkah: Premium (4-Star)',
     overview: 'Designed for travellers seeking 4-star hotel comfort in Makkah alongside direct flights from the UAE, breakfast, and airport transfers only.',
-    consultantNote: 'Pending final Umrah licensing confirmation. Quad and triple family configurations can be quoted on WhatsApp.',
+    consultantNote: 'Pending final Umrah licensing confirmation. Quad and triple family configurations can be quoted.',
     included: [
       'Direct return flights from the UAE',
       '3 nights 4-star hotel stay in Makkah (two sharing)',
@@ -866,7 +866,7 @@ export const UMRAH_PACKAGES: TravelPackage[] = [
       { question: 'What hotel tier is provided in the Premium Umrah package?', answer: 'The Premium tier provides a 4-star hotel in Makkah with daily breakfast.' },
       { question: 'What is the starting rate for the 4-star Umrah package?', answer: 'It starts From AED 2,699 per person, based on two sharing.' },
       { question: 'Are flights direct?', answer: 'Yes, direct return flights and airport transfers are included.' },
-      { question: 'Can families book rooms for three or four guests?', answer: 'Yes, contact our Dubai desk on WhatsApp for triple and quad room pricing.' },
+      { question: 'Can families book rooms for three or four guests?', answer: 'Yes, contact our Dubai desk for triple and quad room pricing.' },
       { question: 'Do I need Nusuk app permits?', answer: 'Check current requirements for Nusuk registration and Saudi visa procedures before departure.' },
     ],
   },
@@ -919,7 +919,7 @@ export const UMRAH_PACKAGES: TravelPackage[] = [
     faqs: [
       { question: 'What is included in the Luxury 5-star Umrah package?', answer: 'It includes direct return flights, 3 nights in a 5-star Makkah hotel with daily breakfast, and airport transfers only.' },
       { question: 'How much is the 5-star Umrah package?', answer: 'Prices start From AED 3,299 per person, based on two sharing.' },
-      { question: 'Can I request a Haram-view room or private VIP transfer?', answer: 'Yes, let our team know on WhatsApp and we will quote exact room categories and private vehicle options.' },
+      { question: 'Can I request a Haram-view room or private VIP transfer?', answer: 'Yes, let our team know and we will quote exact room categories and private vehicle options.' },
       { question: 'Are airport transfers included?', answer: 'Yes, return airport transfers are included.' },
       { question: 'Does the rate change during Ramadan or school holidays?', answer: 'Seasonal demand affects airfare and hotel availability; contact us for live pricing on your chosen dates.' },
     ],

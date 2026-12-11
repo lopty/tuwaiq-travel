@@ -43,7 +43,7 @@ export const SERVICES: ServiceItem[] = [
       'Changes, rebooking, and trip support',
     ],
     overview: 'Whether booking last-minute business class tickets, multi-city family trips, or corporate group fares out of DXB, DWC, and AUH, Tuwaiq Travel secures competitive carrier options backed by live human support when plans shift.',
-    consultantNote: 'Unlike automated booking engines where date changes leave you on hold, your consultant handles rebooking, seat selection, and baggage queries directly on WhatsApp.',
+    consultantNote: 'Unlike automated booking engines where date changes leave you on hold, your consultant handles rebooking, seat selection, and baggage queries directly.',
     image: '/images/services/flights.webp',
     imageWidth: 1440,
     imageHeight: 1280,
@@ -55,7 +55,7 @@ export const SERVICES: ServiceItem[] = [
       { question: 'Which cabin classes can Tuwaiq Travel book?', answer: 'We book economy, premium economy, business class, and first-class fares across international and regional carriers.' },
       { question: 'Can you handle multi-city and stopover tickets?', answer: 'Yes, our ticketing desk builds multi-leg itineraries and Dubai or regional stopovers.' },
       { question: 'Do you support corporate flight accounts?', answer: 'Yes, companies in Dubai and the GCC use Tuwaiq for fast business ticketing, changes, and consolidated invoicing.' },
-      { question: 'What happens if I need to change my flight date?', answer: 'Message your dedicated consultant on WhatsApp and we review airline fare rules and process rebooking directly.' },
+      { question: 'What happens if I need to change my flight date?', answer: 'Message your dedicated consultant and we review airline fare rules and process rebooking directly.' },
       { question: 'Can I book group airfares for 10 or more passengers?', answer: 'Yes, we quote group seat allocations for family gatherings, delegations, and incentive trips.' },
     ],
   },
@@ -119,7 +119,7 @@ export const SERVICES: ServiceItem[] = [
       { question: 'Can I customize dates or hotel star ratings on a ready-made package?', answer: 'Yes, every itinerary can be adjusted for travel dates, flight class, extra nights, or 4-star and 5-star hotel upgrades.' },
       { question: 'Do you offer UAE National Day 2026 packages?', answer: 'Yes, we offer 4N/5D guided National Day departures on 2 December 2026 for Georgia, Azerbaijan, Armenia, and Uzbekistan.' },
       { question: 'What does "two sharing" mean?', answer: 'It means the quoted rate applies per adult when two guests share one double or twin hotel room.' },
-      { question: 'How do I get a tailored package for destinations without a listed price?', answer: 'Message us on WhatsApp with your destination, dates, and travellers for a custom quote.' },
+      { question: 'How do I get a tailored package for destinations without a listed price?', answer: 'Message us with your destination, dates, and travellers for a custom quote.' },
     ],
   },
   {
@@ -151,7 +151,7 @@ export const SERVICES: ServiceItem[] = [
       { question: 'Which outbound eVisas do you support?', answer: 'We guide eVisa applications for popular UAE resident destinations including Azerbaijan, Armenia, Uzbekistan, Kyrgyzstan, and select Asian countries.' },
       { question: 'Do you provide document checklists for corporate delegations?', answer: 'Yes, our team prepares consolidated document checklists and tracks submission milestones for business groups.' },
       { question: 'Do you guarantee visa approvals?', answer: 'Final visa issuance rests solely with the relevant immigration authorities, so we ensure applications are accurate and advise checking current requirements first.' },
-      { question: 'How do I start a visa enquiry?', answer: 'Send your passport nationality, UAE residence status (if applicable), and destination via WhatsApp to +971 54 460 8771.' },
+      { question: 'How do I start a visa enquiry?', answer: 'Press Book now and send us your passport nationality, UAE residence status (if applicable) and destination.' },
     ],
   },
   {
@@ -182,7 +182,7 @@ export const SERVICES: ServiceItem[] = [
       { question: 'Which regions are most popular for outbound tours from Dubai?', answer: 'The Caucasus (Georgia, Azerbaijan, Armenia), Türkiye, Thailand, Malaysia, Uzbekistan, and Europe lead bookings.' },
       { question: 'Can you organize an inbound tour programme for visiting corporate guests in the UAE?', answer: 'Yes, we combine hotel blocks, airport transport, city sightseeing, desert safaris, and dining bookings.' },
       { question: 'Are multilingual guides available?', answer: 'English and Arabic speaking guides are readily arranged in our core destinations; additional languages can be requested in advance.' },
-      { question: 'How do I request a custom touring itinerary?', answer: 'Message our Dubai team on WhatsApp with your destination, group size, and must-see sights.' },
+      { question: 'How do I request a custom touring itinerary?', answer: 'Message our Dubai team with your destination, group size, and must-see sights.' },
     ],
   },
   {
@@ -276,7 +276,7 @@ export const SERVICES: ServiceItem[] = [
       { question: 'Do you run full-day Abu Dhabi tours from Dubai?', answer: 'Yes, covering Sheikh Zayed Grand Mosque, Heritage stops, Corniche views, and optional Louvre Abu Dhabi or Qasr Al Watan entry.' },
       { question: 'Are private tours available for families?', answer: 'Yes, private vehicles with licensed tour guides allow custom pick-up times and tailored stops.' },
       { question: 'Can we book an evening or night skyline tour?', answer: 'Yes, sunset and illuminated night city tours are available year-round.' },
-      { question: 'How do I book a Dubai city tour?', answer: 'Message us on WhatsApp with your hotel name, date, and number of guests.' },
+      { question: 'How do I book a Dubai city tour?', answer: 'Message us with your hotel name, date, and number of guests.' },
     ],
   },
   {
@@ -401,9 +401,9 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       { question: 'Which types of UAE events does Tuwaiq Travel assist with?', answer: 'We handle live concerts, comedy and theatre shows, major sports fixtures, and corporate hospitality packages across Dubai and Abu Dhabi.' },
       { question: 'Can you bundle event tickets with hotel stays and flights?', answer: 'Yes, we build weekend event packages for visitors travelling from Saudi Arabia, Kuwait, Bahrain, Oman, and beyond.' },
-      { question: 'Do you arrange corporate group hospitality?', answer: 'Yes, speak with our Business Development team on WhatsApp for corporate ticket allocations and private transport.' },
+      { question: 'Do you arrange corporate group hospitality?', answer: 'Yes, speak with our Business Development team for corporate ticket allocations and private transport.' },
       { question: 'Can chauffeur transfers be arranged for venue drop-off and pick-up?', answer: 'Yes, door-to-door chauffeur vehicles remove parking delays after major arena events.' },
-      { question: 'How do I check availability for an upcoming event?', answer: 'Send us the event name, date, and number of seats on WhatsApp and we will confirm current options.' },
+      { question: 'How do I check availability for an upcoming event?', answer: 'Send us the event name, date, and number of seats and we will confirm current options.' },
     ],
   },
   {
@@ -508,7 +508,7 @@ export const SERVICES: ServiceItem[] = [
       { question: 'What does airport meet-and-greet include?', answer: 'Personal escorts through fast-track immigration and baggage assistance paired with waiting chauffeured vehicles.' },
       { question: 'Do you arrange luxury suites at top Dubai and London hotels?', answer: 'Yes, including partner properties such as Mandarin Oriental Hotel Group and Corinthia Hotel London.' },
       { question: 'Can you coordinate multi-vehicle convoys, yachts, and dining?', answer: 'Yes, one dedicated VIP account manager arranges suites, limousines, private yachts, and event access.' },
-      { question: 'How do I reach the VIP concierge desk discreetly?', answer: 'Contact us directly via WhatsApp (+971 54 460 8771) or our Business Bay office (+971 4 276 1133).' },
+      { question: 'How do I reach the VIP concierge desk discreetly?', answer: 'Press Book now and the concierge desk will call you.' },
     ],
   },
 ];

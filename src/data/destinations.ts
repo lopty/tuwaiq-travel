@@ -103,7 +103,7 @@ export const DESTINATIONS: DestinationItem[] = [
     faqs: [
       { question: 'Does Tuwaiq Travel book AlUla and Riyadh holidays?', answer: 'Yes, we tailor Saudi Arabia trips covering AlUla resorts, Hegra tours, Riyadh city stays, and Jeddah\'s historic Al-Balad.' },
       { question: 'When should UAE residents visit Salalah in Oman?', answer: 'July through September brings the cool Khareef monsoon mist and greenery to Salalah, whereas Muscat is best from October to April.' },
-      { question: 'Are there fixed packages for GCC cities?', answer: 'GCC breaks are tailored to your exact weekend dates, airline preference, and hotel budget via WhatsApp.' },
+      { question: 'Are there fixed packages for GCC cities?', answer: 'GCC breaks are tailored to your exact weekend dates, airline preference, and hotel budget.' },
       { question: 'Do UAE residents need a visa for Saudi Arabia or Oman?', answer: 'Visa and eVisa eligibility depends on passport nationality and GCC residency rules. Please check current requirements with our visa desk.' },
       { question: 'Can you arrange corporate trips across Riyadh, Doha, and Bahrain?', answer: 'Yes, we manage multi-city GCC business flights, airport transfers, and hotel blocks for corporate teams.' },
     ],
@@ -144,7 +144,7 @@ export const DESTINATIONS: DestinationItem[] = [
       { question: 'When is the best time to visit Egypt?', answer: 'October through April offers comfortable daytime temperatures for touring Giza, Cairo, Luxor, and Aswan.' },
       { question: 'Which Red Sea resort fits families best?', answer: 'Both Sharm El Sheikh and Hurghada feature family resorts with house reefs and water parks; we match the resort to your preferred flight schedule.' },
       { question: 'Are Halal and Arabic-speaking guides available?', answer: 'Yes, private Arabic and English speaking guides are available throughout Cairo, Luxor, Aswan, and Alexandria.' },
-      { question: 'How do I request an Egypt package quote?', answer: 'Ask us for a tailored package on WhatsApp with your dates and preferred cities, and we will prepare a full proposal.' },
+      { question: 'How do I request an Egypt package quote?', answer: 'Ask us for a tailored package with your dates and preferred cities, and we will prepare a full proposal.' },
     ],
   },
   {
@@ -223,7 +223,7 @@ export const DESTINATIONS: DestinationItem[] = [
       { question: 'Can you arrange London luxury stays like Corinthia Hotel London?', answer: 'Yes, Tuwaiq Travel and Al Basel Group hold a VIP partnership with Corinthia Hotel London for GCC business and leisure travellers.' },
       { question: 'When is the best time to travel to Europe from Dubai?', answer: 'April through October suits scenic Alpine lakes and Mediterranean coastlines, while December brings festive Christmas markets.' },
       { question: 'Do you help prepare hotel and flight bookings for Schengen visa files?', answer: 'Yes, we provide confirmed flight itineraries, hotel vouchers, and day-by-day plans for your visa application.' },
-      { question: 'Can you combine flights, scenic Swiss trains, and private transfers?', answer: 'Yes, ask us for a tailored package on WhatsApp and we will coordinate flights, rail passes, and station transfers.' },
+      { question: 'Can you combine flights, scenic Swiss trains, and private transfers?', answer: 'Yes, ask us for a tailored package and we will coordinate flights, rail passes, and station transfers.' },
     ],
   },
   {
@@ -310,7 +310,7 @@ export const DESTINATIONS: DestinationItem[] = [
       { question: 'How long is the flight from Dubai to Male?', answer: 'Direct flights from Dubai (DXB) to Velana International Airport (MLE) take around 4 hours and 15 minutes.' },
       { question: 'When is the driest weather in the Maldives?', answer: 'November through April provides abundant sunshine and calm lagoon visibility.' },
       { question: 'Are Maldives resorts good for families as well as honeymooners?', answer: 'Yes, many resorts feature two-bedroom beach villas, kids clubs, and gentle house-reef lagoons.' },
-      { question: 'Can I request a tailored Maldives quote on WhatsApp?', answer: 'Yes, message +971 54 460 8771 with your travel dates, villa preference, and meal plan for a custom proposal.' },
+      { question: 'Can I request a tailored Maldives quote?', answer: 'Yes, press Book now and send us your travel dates, villa preference, and meal plan for a custom proposal.' },
     ],
   },
   {
@@ -349,7 +349,7 @@ export const DESTINATIONS: DestinationItem[] = [
       { question: 'When are sea conditions calmest in Seychelles?', answer: 'April to May and October to November sit between trade-wind seasons, giving calm water and warm sunshine.' },
       { question: 'Is a visa required for Seychelles from Dubai?', answer: 'Seychelles is visa-free for all nationalities, though travellers must complete an electronic Travel Authorisation before departure. Check current requirements.' },
       { question: 'Do you arrange Mahe-Praslin ferries or domestic flights?', answer: 'Yes, we arrange fast ferry crossings, domestic hopper flights, and private car transfers on each island.' },
-      { question: 'How do I get a Seychelles package quote?', answer: 'Ask us for a tailored package via WhatsApp with your travel dates and preferred island split.' },
+      { question: 'How do I get a Seychelles package quote?', answer: 'Ask us for a tailored package with your travel dates and preferred island split.' },
     ],
   },
   {
@@ -468,7 +468,7 @@ export const DESTINATIONS: DestinationItem[] = [
       { question: 'Is Malaysia suitable for families with young kids?', answer: 'Very much so, thanks to Sunway Lagoon, Aquaria KLCC, Genting Highlands cable cars, and abundant family suites.' },
       { question: 'Do I need to worry about Halal food in Malaysia?', answer: 'No, certified Halal food is standard across Kuala Lumpur, Langkawi, and Penang.' },
       { question: 'When is the best time for Langkawi beaches?', answer: 'November to April brings the sunniest beach days on Langkawi, while Kuala Lumpur works well year-round.' },
-      { question: 'Can Tuwaiq arrange Genting Highlands or Penang extensions?', answer: 'Yes, message us on WhatsApp to customize hotels and domestic flights or private transfers.' },
+      { question: 'Can Tuwaiq arrange Genting Highlands or Penang extensions?', answer: 'Yes, message us to customize hotels and domestic flights or private transfers.' },
     ],
   },
   {
@@ -546,7 +546,7 @@ export const DESTINATIONS: DestinationItem[] = [
       { question: 'Which cities are best for a first leisure trip to China?', answer: 'Beijing and Shanghai paired via bullet train, optionally adding Xi\'an or Guilin\'s karst scenery, give a strong overview.' },
       { question: 'When is the best weather for visiting China?', answer: 'Spring (April to May) and autumn (September to October) deliver comfortable walking weather and clear mountain skies.' },
       { question: 'Do UAE citizens and residents need a China visa?', answer: 'Visa-free policies and embassy visa rules depend strictly on passport nationality. Check current requirements well before travel.' },
-      { question: 'Can you book high-speed train tickets and English-speaking guides?', answer: 'Yes, ask us for a tailored package on WhatsApp and we will coordinate domestic rail, hotels, and local guides.' },
+      { question: 'Can you book high-speed train tickets and English-speaking guides?', answer: 'Yes, ask us for a tailored package and we will coordinate domestic rail, hotels, and local guides.' },
     ],
   },
   {
@@ -585,7 +585,7 @@ export const DESTINATIONS: DestinationItem[] = [
       { question: 'How many days are recommended for a Taiwan trip?', answer: 'Six to eight nights allows comfortable coverage of Taipei, Jiufen, Sun Moon Lake, and coastal scenery.' },
       { question: 'Are Halal restaurants available in Taipei?', answer: 'Yes, Taipei has growing certified Halal dining options and Muslim-friendly hotel hospitality.' },
       { question: 'Do UAE residents need a Taiwan visa?', answer: 'Visa rules and online authorization eligibility depend on passport nationality. Always check current requirements before booking.' },
-      { question: 'Can Tuwaiq arrange private transfers and day guides in Taiwan?', answer: 'Yes, ask us for a tailored package via WhatsApp to build your custom Taiwan itinerary.' },
+      { question: 'Can Tuwaiq arrange private transfers and day guides in Taiwan?', answer: 'Yes, ask us for a tailored package to build your custom Taiwan itinerary.' },
     ],
   },
   {
@@ -663,7 +663,7 @@ export const DESTINATIONS: DestinationItem[] = [
       { question: 'When is the best season to visit the Caribbean?', answer: 'December through April is the dry peak season with warm ocean breezes and minimal rainfall.' },
       { question: 'Can Tuwaiq book Caribbean cruise sailings as well as resorts?', answer: 'Yes, we book both luxury beachfront stays and multi-island Caribbean cruise itineraries.' },
       { question: 'Do I need transit visas when flying to the Caribbean from Dubai?', answer: 'Transit through US or UK airports often requires specific visas or travel authorizations. Always check current requirements for your route.' },
-      { question: 'How can I request a Caribbean itinerary?', answer: 'Tap Ask us for a tailored package on WhatsApp with your preferred islands, dates, and cabin class.' },
+      { question: 'How can I request a Caribbean itinerary?', answer: 'Tap Ask us for a tailored package with your preferred islands, dates, and cabin class.' },
     ],
   },
 ];

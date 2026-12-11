@@ -2,7 +2,6 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Briefcase, Compass, Home, Phone, Tag, MapPin, Mail, Instagram, Facebook, Menu, X } from 'lucide-react';
 import { COMPANY, FEATURE_FLAGS, whatsAppUrl } from '../data/siteConfig';
-import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface LayoutProps {
   currentPath: string;
@@ -86,20 +85,12 @@ export function Layout({ currentPath, hideBottomNav = false, children }: LayoutP
 
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href={`tel:${COMPANY.contact.officeTel}`}
-              className="travel-header-contact hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-[#5B6170] hover:text-[#C31A20] whitespace-nowrap shrink-0 px-3 py-2 rounded-full transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{COMPANY.contact.officeDisplay}</span>
-            </a>
-            <a
               href={whatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="travel-header-cta inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-3.5 sm:px-4 rounded-full bg-[#118444] hover:bg-[#0D6B37] text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#118444]"
             >
-              <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              <span>WhatsApp</span>
+              <span>Book now</span>
             </a>
 <button className="travel-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}</button>
           </div>
@@ -190,15 +181,8 @@ export function Layout({ currentPath, hideBottomNav = false, children }: LayoutP
                   <span>{COMPANY.address.full}</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
                   <a href={whatsAppUrl()} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
-                    WhatsApp: {COMPANY.contact.whatsappDisplay}
-                  </a>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-[#FFFFFF] shrink-0" aria-hidden="true" />
-                  <a href={`tel:${COMPANY.contact.officeTel}`} className="hover:text-white hover:underline">
-                    Office: {COMPANY.contact.officeDisplay}
+                    Book now
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5">

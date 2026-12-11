@@ -126,7 +126,7 @@ export const TRUST_PAGES: Record<
   licence: {
     url: '/licence/',
     title: 'Licence & Company Verification | Tuwaiq Travel Dubai',
-    description: 'Tuwaiq Travel & Tourism Co. L.L.C holds Dubai trade licence 713611 from the Department of Economy and Tourism. Verify the licence, office, phone and email details.',
+    description: 'Tuwaiq Travel & Tourism Co. L.L.C holds Dubai trade licence 713611 from the Department of Economy and Tourism. Verify the licence, office and email details.',
     h1: 'Licence & Verification Details',
     image: '/images/hero/dubai-skyline-twilight.webp',
     imageAlt: 'Business Bay Dubai commercial district at dusk',
@@ -144,7 +144,7 @@ export const TRUST_PAGES: Record<
   contact: {
     url: '/contact/',
     title: 'Contact Tuwaiq Travel Dubai | WhatsApp & Business Bay',
-    description: 'Contact Tuwaiq Travel & Tourism LLC at Fifty One Tower, Office 301, Business Bay, Dubai on WhatsApp +971 54 460 8771 or +971 4 276 1133.',
+    description: 'Contact Tuwaiq Travel & Tourism LLC at Fifty One Tower, Office 301, Business Bay, Dubai. Press Book now and our team will call you.',
     h1: 'Contact Tuwaiq Travel Dubai',
     image: '/images/hero/palm-jumeirah-aerial.webp',
     imageAlt: 'Business Bay and Sheikh Zayed Road illuminated in Dubai',

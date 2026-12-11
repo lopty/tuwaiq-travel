@@ -70,9 +70,9 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
     faqs: [
       { question: 'What is the cheapest holiday package from Dubai right now?', answer: 'Our 4N/5D Armenia (Yerevan) package starts From AED 1,499 per person, based on two sharing, including flights, hotel, breakfast, and transfers.' },
       { question: 'Do all priced packages include airport transfers and breakfast?', answer: 'Yes, every general package in our current lineup includes return flights, hotel stay, daily breakfast, and return airport transfers.' },
-      { question: 'Can I tailor dates outside standard 4-night or 5-night durations?', answer: 'Yes. Message your travel dates on WhatsApp and our Business Bay consultants will quote custom durations across 70+ countries.' },
+      { question: 'Can I tailor dates outside standard 4-night or 5-night durations?', answer: 'Yes. Message your travel dates and our Business Bay consultants will quote custom durations across 70+ countries.' },
       { question: 'Are single travellers or families of five accommodated?', answer: 'Yes. While headline rates reflect two adults sharing one room, we quote single supplements and family suites directly.' },
-      { question: 'How fast can I confirm a holiday booking?', answer: 'Tap Book on WhatsApp to confirm live airfare seats and receive a single itinerary proposal from +971 54 460 8771.' },
+      { question: 'How fast can I confirm a holiday booking?', answer: 'Tap Book now to confirm live airfare seats and receive a single itinerary proposal.' },
     ],
   },
   {
@@ -107,7 +107,7 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
       { question: 'What does the National Day Georgia tour add?', answer: 'Departing 2 December 2026 at AED 3,849 per person, it adds guided tours of Gudauri, Kazbegi, Ananuri, Tbilisi, and Mtskheta.' },
       { question: 'Can UAE residents visit Georgia visa-free?', answer: 'Many UAE residents holding valid Emirates ID qualify for visa-free entry depending on passport nationality; check current requirements before travel.' },
       { question: 'Is Halal food easy to locate in Tbilisi and Batumi?', answer: 'Yes, numerous Middle Eastern, Turkish, and Georgian Halal restaurants operate near Tbilisi Old Town and Batumi Boulevard.' },
-      { question: 'Can you swap Batumi for mountain stays in Gudauri or Kakheti?', answer: 'Yes, let our consultants know your preferred itinerary style on WhatsApp.' },
+      { question: 'Can you swap Batumi for mountain stays in Gudauri or Kakheti?', answer: 'Yes, let our consultants know your preferred itinerary style.' },
     ],
   },
   {
@@ -314,7 +314,7 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
     faqs: [
       { question: 'How much does the 6N/7D Phuket and Bangkok package cost?', answer: 'Prices start From AED 2,699 per person, based on two sharing.' },
       { question: 'Are flights between Phuket and Bangkok arranged?', answer: 'Yes, we structure domestic connections alongside your UAE return airfare.' },
-      { question: 'Can we upgrade to beachfront 5-star resorts or pool villas?', answer: 'Yes, message us on WhatsApp for 4-star, 5-star, or private pool villa resort quotes.' },
+      { question: 'Can we upgrade to beachfront 5-star resorts or pool villas?', answer: 'Yes, message us for 4-star, 5-star, or private pool villa resort quotes.' },
       { question: 'When is Phuket weather driest?', answer: 'November through April brings calm seas and sunny days; Koh Samui is a strong alternative from June to August.' },
       { question: 'Do UAE residents need a Thailand visa?', answer: 'Visa exemptions and digital arrival rules depend on passport nationality. Always check current requirements prior to travel.' },
     ],
@@ -416,7 +416,7 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
     imageHeight: 1280,
     imageAlt: 'Bright waterpark slides and family swimming lanes under blue sky',
     faqs: [
-      { question: 'How does Tuwaiq price children on holiday packages?', answer: 'Headline package prices cover two adults sharing; children rates vary by airline age bracket and whether an extra bed is required, quoted clearly on WhatsApp.' },
+      { question: 'How does Tuwaiq price children on holiday packages?', answer: 'Headline package prices cover two adults sharing; children rates vary by airline age bracket and whether an extra bed is required, quoted clearly.' },
       { question: 'Can you confirm interconnecting rooms before payment?', answer: 'Yes, we confirm family suites, two-bedroom serviced apartments, or connecting room availability directly with hotels.' },
       { question: 'Do you handle visas for extended families holding different passports?', answer: 'Yes, we review each family member\'s passport and prepare individual checklists.' },
       { question: 'Which destination is easiest with toddlers from Dubai?', answer: 'Kuala Lumpur, Baku, Tbilisi, and Dubai/Abu Dhabi beachfront resorts keep flight times and transfers simple.' },
@@ -436,7 +436,7 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
       {
         heading: 'One Point of Contact for Executive & Group Mobility',
         paragraphs: [
-          'Our corporate desk, reached directly via Business Development Manager Ahmed Mohsen (+971 54 460 8771), coordinates fast ticketing, hotels near business districts, corporate visa packs, and coach transfers.',
+          'Our corporate desk, reached directly via Business Development Manager Ahmed Mohsen, coordinates fast ticketing, hotels near business districts, corporate visa packs, and coach transfers.',
           'For team offsites and VIP client hosting, we combine Dubai yacht charters, private desert dinners, and major sports or concert hospitality.',
         ],
       },
@@ -452,7 +452,7 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
     imageAlt: 'Dubai Business Bay and Downtown skyline at twilight',
     faqs: [
       { question: 'What corporate travel services does Tuwaiq Travel provide?', answer: 'We manage corporate flight accounts, last-minute itinerary changes, hotel room blocks, delegation visa tracking, and airport/coach transfers.' },
-      { question: 'Who handles corporate partnerships and group enquiries?', answer: 'Ahmed Mohsen leads corporate and group enquiries directly on +971 54 460 8771 and Holidays@tuwaiq.ae.' },
+      { question: 'Who handles corporate partnerships and group enquiries?', answer: 'Ahmed Mohsen leads corporate and group enquiries directly. Press Book now to reach the desk.' },
       { question: 'Can you organize Dubai team days or client hospitality?', answer: 'Yes, we arrange private yacht charters, desert safari camps, restaurant group bookings, and event tickets.' },
       { question: 'Do you support outbound trade-fair travel such as China Canton Fair?', answer: 'Yes, including flights, nearby hotel rooms, and visa checklist support.' },
       { question: 'Are group airport coaches available in Dubai and Abu Dhabi?', answer: 'Yes, coordinated with our Al Basel Group sister company Najd Rent a Car across DXB, DWC, and AUH.' },
@@ -490,7 +490,7 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
       { question: 'Are vegetarian and Halal BBQ options served at the camp?', answer: 'Yes, traditional Halal grilled meats, salads, rice, and vegetarian dishes are served buffet-style.' },
       { question: 'Can pregnant guests or toddlers skip dune bashing?', answer: 'Yes, request a direct camp transfer or private 4x4 so you bypass steep dune bashing and still enjoy sunset, camels, and dinner.' },
       { question: 'Are quad bikes included in standard safaris?', answer: 'Quad bikes and dune buggies are optional paid add-ons available at designated desert stations.' },
-      { question: 'How do I book a private 4x4 desert safari?', answer: 'Message us on WhatsApp with your Dubai hotel name, date, and number of adults and children.' },
+      { question: 'How do I book a private 4x4 desert safari?', answer: 'Message us with your Dubai hotel name, date, and number of adults and children.' },
     ],
   },
   {
@@ -627,7 +627,7 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
       { question: 'What basic documents are usually required for a UAE visit visa?', answer: 'A clear colour passport scan (6+ months validity), passport-style photo, and supporting details depending on nationality.' },
       { question: 'Do you also assist UAE residents with eVisas abroad?', answer: 'Yes, including guided online applications for Azerbaijan, Uzbekistan, Armenia, and select international destinations.' },
       { question: 'How long does visa processing usually take?', answer: 'Processing timelines vary by immigration authority and season; contact us early so flights and visas align cleanly.' },
-      { question: 'How do I check current eligibility for my guest?', answer: 'Message +971 54 460 8771 on WhatsApp with the traveller\'s nationality and intended arrival date.' },
+      { question: 'How do I check current eligibility for my guest?', answer: 'Press Book now and send us the traveller\'s nationality and intended arrival date.' },
     ],
   },
   {
@@ -661,7 +661,7 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
       { question: 'What services are included under VIP concierge?', answer: 'Airport fast-track meet-and-greet, luxury suites and private villas, chauffeured vehicles via Najd Rent a Car, yacht access, and event hospitality.' },
       { question: 'Can Tuwaiq coordinate multi-vehicle convoys for delegations?', answer: 'Yes, sedans, luxury SUVs, and executive vans can be staged together for airport arrivals and full-day schedules.' },
       { question: 'Do you arrange luxury stays outside Dubai as well?', answer: 'Yes, including Europe, London (Corinthia Hotel London partnership), Maldives, and global Mandarin Oriental properties.' },
-      { question: 'How do VIP coordinators initiate a discreet brief?', answer: 'Contact our senior desk directly on +971 54 460 8771 or +971 4 276 1133.' },
+      { question: 'How do VIP coordinators initiate a discreet brief?', answer: 'Press Book now and our senior desk will call you.' },
     ],
   },
   {
@@ -702,7 +702,7 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
       { question: 'Can Tuwaiq arrange multi-bedroom suites and connecting rooms in Dubai?', answer: 'Yes, we reserve interconnecting oceanfront suites, family villas, and serviced residences across Palm Jumeirah, Jumeirah, and Downtown.' },
       { question: 'Do you organize private SUVs or chauffeur vans for GCC families?', answer: 'Yes, through our sister company Najd Rent a Car, we arrange airport pick-ups, full-day chauffeurs, and self-drive 4x4 SUVs.' },
       { question: 'Which summer destinations do GCC nationals book most with Tuwaiq?', answer: 'Switzerland, London (including Corinthia Hotel London), Georgia, Baku, Istanbul, and private island resorts in the Maldives.' },
-      { question: 'Are Arabic-speaking senior VIP consultants available?', answer: 'Yes, our leadership and VIP desk provide direct bilingual support on WhatsApp and telephone throughout your journey.' },
+      { question: 'Are Arabic-speaking senior VIP consultants available?', answer: 'Yes, our leadership and VIP desk provide direct bilingual support throughout your journey.' },
       { question: 'Can we bundle yacht charters and desert dinners for visiting relatives?', answer: 'Yes, private Marina yachts, Yas Island passes, and private 4x4 desert safaris are booked under one itinerary.' },
     ],
   },
@@ -1031,7 +1031,7 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
       { question: 'What tiers exist in Tuwaiq\'s 3-night Umrah lineup?', answer: 'Economy From AED 2,199, Premium (4-star) From AED 2,699, and Luxury (5-star) From AED 3,299 per person on two sharing.' },
       { question: 'What is included across all three tiers?', answer: 'Direct return flight, 3 nights hotel stay in Makkah with breakfast, and return airport transfers only.' },
       { question: 'Are flights direct or connecting?', answer: 'Direct return flights are included.' },
-      { question: 'Can families request 3-bed or 4-bed rooms?', answer: 'Yes, contact us on WhatsApp for triple and quad occupancy quotes.' },
+      { question: 'Can families request 3-bed or 4-bed rooms?', answer: 'Yes, contact us for triple and quad occupancy quotes.' },
       { question: 'What permits should UAE residents verify before Umrah?', answer: 'Check current Saudi Umrah visa and Nusuk app permit rules before booking.' },
     ],
   },
