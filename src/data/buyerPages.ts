@@ -959,7 +959,7 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
     categoryLabel: 'Al Basel Group Mobility',
     audienceTag: 'mobility',
     seoTitle: 'Chauffeur & Self-Drive Car Rental in Dubai | Tuwaiq',
-    seoDescription: 'Add a chauffeur-driven or self-drive car to your Dubai stay. Range Rover, Escalade, S-Class and family SUVs from sister company Najd Rent a Car, delivered to you.',
+    seoDescription: 'Chauffeur or self-drive cars for your Dubai stay, from Range Rover and S-Class to family SUVs, delivered by sister company Najd Rent a Car.',
     h1: 'Your car in Dubai, arranged with your trip.',
     intro: 'Chauffeur-driven and self-drive cars from Najd Rent a Car, Tuwaiq Travel’s sister company in Al Basel Group, renting cars in Dubai since 2002.',
     bodySections: [

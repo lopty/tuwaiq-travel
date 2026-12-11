@@ -108,7 +108,7 @@ export const TRUST_PAGES: Record<
   partnerships: {
     url: '/partnerships/',
     title: 'Partnerships & Recognition | Tuwaiq Travel Dubai',
-    description: 'Four Seasons Washington DC, Mandarin Oriental and Corinthia London relationships, a 2015 royal collaboration, and group recognition at Al Basel Consultancy.',
+    description: 'Four Seasons, Mandarin Oriental and Corinthia relationships, a 2015 royal collaboration, and group recognition at Al Basel Consultancy.',
     h1: 'Partnerships & Recognition',
     image: '/images/services/hotel-bookings.webp',
     imageAlt: 'Coastal five-star resort infinity pool and ocean horizon',
@@ -126,7 +126,7 @@ export const TRUST_PAGES: Record<
   licence: {
     url: '/licence/',
     title: 'Licence & Company Verification | Tuwaiq Travel Dubai',
-    description: 'Tuwaiq Travel & Tourism Co. L.L.C holds Dubai trade licence 713611 from the Department of Economy and Tourism. Verify the licence, office and email details.',
+    description: 'Tuwaiq Travel holds Dubai trade licence 713611 from the Department of Economy and Tourism. Verify the licence, office and email details.',
     h1: 'Licence & Verification Details',
     image: '/images/hero/dubai-skyline-twilight.webp',
     imageAlt: 'Business Bay Dubai commercial district at dusk',
@@ -153,7 +153,7 @@ export const TRUST_PAGES: Record<
   'ai-visibility': {
     url: '/how-we-build-trust-in-ai-search/',
     title: 'How We Build Trust in AI Search | Tuwaiq Travel',
-    description: 'How Tuwaiq Travel structures its website so Google and AI assistants can find, check and recommend our packages, with the tools and experts behind the work.',
+    description: 'How Tuwaiq Travel builds its website so Google and AI assistants can check and recommend our packages, with the tools and experts behind it.',
     h1: 'How We Build Trust in AI Search',
     image: '/images/hero/dubai-skyline-twilight.webp',
     imageAlt: 'Dubai skyline at twilight',
@@ -198,7 +198,7 @@ export function resolveRoute(rawPath: string): ResolvedRoute {
       meta: {
         path: '/',
         title: 'Tuwaiq Travel Dubai | Bespoke & VIP Travel Agency',
-        description: 'Bespoke and VIP travel, curated in Dubai since 2014. Tailored holidays, luxury hotels, flights, visas, concierge and chauffeur-driven cars by Tuwaiq Travel.',
+        description: 'Bespoke and VIP travel, curated in Dubai since 2014. Holidays, hotels, flights, visas, concierge and chauffeur-driven cars by Tuwaiq Travel.',
         image: '/images/hero/dubai-skyline-twilight.webp',
         imageAlt: 'Dubai skyline at sunset with Burj Khalifa overlooking Business Bay',
         breadcrumbs: [{ name: 'Home', url: '/' }],

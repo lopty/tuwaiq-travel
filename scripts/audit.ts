@@ -100,6 +100,11 @@ function audit() {
       }
     }
 
+    // Search results cut long descriptions mid-word or mid-number, so keep them short and complete.
+    if (desc && (desc.length > 155 || !/[.!?]$/.test(desc))) {
+      errors.push(`[${route}] Description must be 155 characters or fewer and end as a sentence`);
+    }
+
     // Canonical check
     const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i);
     const expectedCanonical = `${SITE_URL}${route}`;
