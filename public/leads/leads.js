@@ -192,6 +192,18 @@
     return result;
   }
 
+  // ---------- Who the visitor contacts after the form (config routing) ----------
+  // The CRM applies the same rule (ABRE server/leadDistribution.ts) so the person contacted is the person assigned.
+  // Shared trips are split by the last digit of the visitor's phone: even to routing.shared, odd to routing.main.
+  function routeFor(f) {
+    var R = C.routing;
+    if (!R) return null;
+    var text = ((f.subject || '') + ' | ' + location.pathname).toLowerCase();
+    var shared = !new RegExp(R.mainWords).test(text) && new RegExp(R.sharedWords).test(text);
+    var last = Number(String(f.phone || '').replace(/\D/g, '').slice(-1));
+    return shared && last % 2 === 0 ? R.shared : R.main;
+  }
+
   // ---------- Form dialog ----------
   var dialog, form, state = {};
 
@@ -301,6 +313,8 @@
     writeJson('localStorage', CONTACT_KEY, { name: f.name, phone: f.phone, email: f.email });
     var savedLead = saveLead(buildRecord(f, state.source));
 
+    var to = routeFor(f);
+    if (to) { state.whatsapp = to.whatsapp; state.tel = to.tel; state.telDisplay = to.display; }
     var url = waUrl(composeMessage(f, state.waText), state.whatsapp);
     var done = dialog.querySelector('.sl-done');
     var tel = done.querySelector('[data-sl-tel]');
@@ -438,8 +452,8 @@
     });
   });
 
-  // formOnly: email links collect the lead too.
-  if (formOnly) document.addEventListener('click', function (e) {
+  // formOnly or gateEmail: email links collect the lead too.
+  if (formOnly || C.gateEmail) document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
     if (!a || a.hasAttribute('data-lead-skip') || a.closest('.sl-dialog')) return;
