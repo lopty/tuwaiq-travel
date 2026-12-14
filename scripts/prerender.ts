@@ -47,6 +47,13 @@ async function prerender() {
     }
   }
 
+  // Pages from the previous website: send visitors and crawlers to the matching new page.
+  for (const [from, to] of [['holiday-packages', '/holiday-packages-from-dubai/']]) {
+    const target = SITE_URL + to;
+    fs.mkdirSync(path.join(distDir, from), { recursive: true });
+    fs.writeFileSync(path.join(distDir, from, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>Page moved | Tuwaiq Travel</title><link rel="canonical" href="${target}" /><meta http-equiv="refresh" content="0; url=${to}" /></head><body><p>This page has moved to <a href="${to}">${target}</a>.</p></body></html>`, 'utf-8');
+  }
+
   // Generate sitemap.xml
   const today = '2026-11-17';
   const sitemapUrls = routes
