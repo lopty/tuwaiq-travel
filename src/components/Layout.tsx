@@ -149,6 +149,8 @@ export function Layout({ currentPath, hideBottomNav = false, children }: LayoutP
                 <li><a href="/packages/" className="hover:text-white hover:underline">Holiday Packages</a></li>
                 <li><a href="/offers/" className="hover:text-white hover:underline">UAE National Day 2026 Offers</a></li>
                 <li><a href="/destinations/" className="hover:text-white hover:underline">16 Featured Destinations</a></li>
+                <li><a href="/uae-experiences/" className="hover:text-white hover:underline">UAE Tours &amp; Experiences</a></li>
+                <li><a href="/luxury-hotels-uae/" className="hover:text-white hover:underline">Luxury Hotels in the UAE</a></li>
                 <li><a href="/services/" className="hover:text-white hover:underline">All 15 Travel Services</a></li>
                 <li><a href="/holiday-packages-from-dubai/" className="hover:text-white hover:underline">Packages From Dubai</a></li>
                 <li><a href="/guides/" className="hover:text-white hover:underline">Travel Guides &amp; Visa Advice</a></li>

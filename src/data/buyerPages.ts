@@ -707,6 +707,46 @@ export const BUYER_QUERY_PAGES: BuyerQueryPage[] = [
     ],
   },
   {
+    slug: 'saudi-travellers-dubai',
+    url: '/saudi-travellers-dubai/',
+    targetQuery: 'dubai holiday from saudi arabia',
+    categoryLabel: 'Saudi Visitor Desk',
+    audienceTag: 'audience',
+    seoTitle: 'Dubai Holidays From Saudi Arabia | Tuwaiq Travel',
+    seoDescription: 'Visiting Dubai from Riyadh, Jeddah or Dammam? Family suites, hotels, desert safaris, theme parks and a private driver, arranged in Arabic or English.',
+    h1: 'Dubai & Abu Dhabi Holidays for Visitors From Saudi Arabia',
+    intro: 'A short flight or a road trip brings you to the Emirates. Tell our Business Bay team when you are coming from Riyadh, Jeddah, Dammam or elsewhere in the Kingdom, and we arrange the hotel, the car and the days out.',
+    bodySections: [
+      {
+        heading: 'Family Rooms, Privacy and Eid Breaks',
+        paragraphs: [
+          'Saudi families often travel for Eid, school holidays and long weekends, when the best connecting rooms and villas go first. Send your dates early, with the number of adults and children, and say if you want a villa, a serviced apartment or a suite.',
+        ],
+      },
+      {
+        heading: 'Getting Around in Your Own Vehicle',
+        paragraphs: [
+          'If you fly in, our group partner Najd Rent a Car can provide a large SUV or a driver for the whole stay. If you plan to drive across the border, check your insurance and vehicle papers before you set out.',
+        ],
+      },
+    ],
+    featuredPackageSlugs: [],
+    featuredDestinationSlugs: ['uae', 'gulf-arabia'],
+    featuredServiceSlugs: ['hotel-bookings', 'tourist-car-rental', 'theme-water-parks', 'vip-concierge'],
+    relatedGuideSlugs: ['dubai-desert-safari-morning-vs-evening-vs-overnight', 'dubai-stopover-and-airport-transfer-guide'],
+    whatsappSubject: 'Saudi Visitor Dubai Holiday Enquiry',
+    defaultDirection: 'Inbound to UAE / Dubai',
+    image: '/images/destinations/uae.webp',
+    imageWidth: 1043,
+    imageHeight: 1280,
+    imageAlt: 'Dubai Marina towers for visitors from Saudi Arabia',
+    faqs: [
+      { question: 'Do Saudi citizens need a visa for Dubai?', answer: 'No. GCC nationals can enter the UAE without a visa. Carry a valid passport or national ID and check the current entry rules before travel.' },
+      { question: 'Can we arrange everything in Arabic?', answer: 'Yes, ask for an Arabic speaking consultant when you send your request.' },
+      { question: 'When should we book for Eid in Dubai?', answer: 'Several weeks ahead if you need connecting rooms or a villa, as those sell first.' },
+    ],
+  },
+  {
     slug: 'european-travellers-dubai',
     url: '/european-travellers-dubai/',
     targetQuery: 'dubai holidays for european travellers',

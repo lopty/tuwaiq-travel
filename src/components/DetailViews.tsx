@@ -269,6 +269,19 @@ export function BuyerQueryView({
             <ArticleBody sections={page.bodySections} />
           </div>
 
+          {page.defaultDirection === 'Inbound to UAE / Dubai' && (
+            <section className="pt-12 mt-12 border-t border-[#ECEEF2]">
+              <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#111318] mb-5">Book in the UAE</h2>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+                <a href="/luxury-hotels-uae/" className="underline">Luxury hotels in the UAE</a>
+                <a href="/uae-experiences/" className="underline">UAE tours and experiences</a>
+                <a href="/uae-experiences/desert-safari/" className="underline">Desert safari</a>
+                <a href="/uae-experiences/burj-khalifa/" className="underline">Burj Khalifa tickets</a>
+                <a href="/uae-experiences/abu-dhabi/" className="underline">Abu Dhabi tours</a>
+              </div>
+            </section>
+          )}
+
           {matchedPackages.length > 0 && (
             <section className="pt-12 mt-12 border-t border-[#ECEEF2]">
               <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-[#111318] mb-6">Available Packages</h2>

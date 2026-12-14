@@ -1,5 +1,7 @@
+import { EXPERIENCE_DETAILS, HOTEL_DETAILS } from './uaeDetails';
+import { UAE_CATEGORIES, UAE_EMIRATES, UAE_HOTELS } from './uaeExperiences';
 import { INDIA_TRAVEL } from '../components/IndiaTravelResource';
-import { FEATURE_FLAGS } from './siteConfig';
+import { FEATURE_FLAGS, SITE_URL } from './siteConfig';
 import { GENERAL_PACKAGES, NATIONAL_DAY_OFFERS, UMRAH_PACKAGES, type TravelPackage } from './packages';
 import { DESTINATIONS, type DestinationItem } from './destinations';
 import { SERVICES, type ServiceItem } from './services';
@@ -34,6 +36,10 @@ export type ResolvedRoute =
   | { kind: 'offers-index'; meta: PageMeta }
   | { kind: 'destinations-index'; meta: PageMeta }
   | { kind: 'services-index'; meta: PageMeta }
+  | { kind: 'uae-experiences'; meta: PageMeta }
+  | { kind: 'uae-hotels'; meta: PageMeta }
+  | { kind: 'uae-hotel'; slug: string; meta: PageMeta }
+  | { kind: 'uae-experience'; slug: string; meta: PageMeta }
   | { kind: 'guides-index'; meta: PageMeta }
   | { kind: 'trust'; slug: TrustSlug; meta: PageMeta }
   | { kind: 'package-detail'; pkg: TravelPackage; meta: PageMeta }
@@ -305,6 +311,100 @@ export function resolveRoute(rawPath: string): ResolvedRoute {
     };
   }
 
+  if (path === '/uae-experiences/') {
+    const breadcrumbs = [
+      { name: 'Home', url: '/' },
+      { name: 'UAE Experiences', url: '/uae-experiences/' },
+    ];
+    return {
+      kind: 'uae-experiences',
+      meta: {
+        path: '/uae-experiences/',
+        title: 'UAE Tours & Experiences From Dubai | Tuwaiq Travel',
+        description: 'Desert safaris, dhow cruises, yachts, theme parks and city tours in Dubai, Abu Dhabi and Ras Al Khaimah. Ask Tuwaiq for a price.',
+        image: '/images/uae/desert-safari.webp',
+        imageAlt: 'Desert safari at sunset near Dubai',
+        breadcrumbs,
+        schemas: [buildTravelAgencySchema(), buildBreadcrumbSchema(breadcrumbs)],
+      },
+    };
+  }
+
+  if (path === '/luxury-hotels-uae/') {
+    const breadcrumbs = [
+      { name: 'Home', url: '/' },
+      { name: 'Luxury Hotels UAE', url: '/luxury-hotels-uae/' },
+    ];
+    return {
+      kind: 'uae-hotels',
+      meta: {
+        path: '/luxury-hotels-uae/',
+        title: 'Luxury Hotels in Dubai & Abu Dhabi | Tuwaiq Travel',
+        description: 'Burj Al Arab, Atlantis The Royal, Emirates Palace and desert resorts. Send your dates and Tuwaiq Travel quotes the rate.',
+        image: '/images/uae/burj-al-arab.webp',
+        imageAlt: 'Burj Al Arab lit at night',
+        breadcrumbs,
+        schemas: [buildTravelAgencySchema(), buildBreadcrumbSchema(breadcrumbs)],
+      },
+    };
+  }
+
+  const hotel = UAE_HOTELS.find((h) => path === `/luxury-hotels-uae/${h.slug}/`);
+  if (hotel) {
+    const detail = HOTEL_DETAILS[hotel.slug];
+    const breadcrumbs = [
+      { name: 'Home', url: '/' },
+      { name: 'Luxury Hotels UAE', url: '/luxury-hotels-uae/' },
+      { name: hotel.name, url: path },
+    ];
+    return {
+      kind: 'uae-hotel',
+      slug: hotel.slug,
+      meta: {
+        path,
+        title: detail.seoTitle,
+        description: detail.seoDescription,
+        image: hotel.image,
+        imageAlt: hotel.imageAlt,
+        breadcrumbs,
+        schemas: [
+          buildTravelAgencySchema(),
+          { '@context': 'https://schema.org', '@type': 'Hotel', name: hotel.name, description: detail.paragraphs[0], url: `${SITE_URL}${path}`, image: `${SITE_URL}${hotel.image}`, address: { '@type': 'PostalAddress', addressLocality: hotel.area, addressCountry: 'AE' } },
+          buildFaqSchema(detail.faqs),
+          buildBreadcrumbSchema(breadcrumbs),
+        ],
+      },
+    };
+  }
+
+  const experience = [...UAE_CATEGORIES, ...UAE_EMIRATES].find((c) => path === `/uae-experiences/${c.slug}/`);
+  if (experience) {
+    const detail = EXPERIENCE_DETAILS[experience.slug];
+    const breadcrumbs = [
+      { name: 'Home', url: '/' },
+      { name: 'UAE Experiences', url: '/uae-experiences/' },
+      { name: experience.name, url: path },
+    ];
+    return {
+      kind: 'uae-experience',
+      slug: experience.slug,
+      meta: {
+        path,
+        title: detail.seoTitle,
+        description: detail.seoDescription,
+        image: experience.image,
+        imageAlt: experience.imageAlt,
+        breadcrumbs,
+        schemas: [
+          buildTravelAgencySchema(),
+          { '@context': 'https://schema.org', '@type': 'Service', name: detail.h1, serviceType: experience.name, description: detail.paragraphs[0], url: `${SITE_URL}${path}`, image: `${SITE_URL}${experience.image}`, areaServed: { '@type': 'Country', name: 'United Arab Emirates' }, provider: { '@type': 'TravelAgency', name: 'Tuwaiq Travel & Tourism LLC', url: SITE_URL } },
+          buildFaqSchema(detail.faqs),
+          buildBreadcrumbSchema(breadcrumbs),
+        ],
+      },
+    };
+  }
+
   if (path === '/guides/') {
     return {
       kind: 'guides-index',
@@ -512,6 +612,10 @@ export function getAllStaticRoutes(): string[] {
     '/offers/',
     '/destinations/',
     '/services/',
+    '/uae-experiences/',
+    '/luxury-hotels-uae/',
+    ...UAE_HOTELS.map((h) => `/luxury-hotels-uae/${h.slug}/`),
+    ...[...UAE_CATEGORIES, ...UAE_EMIRATES].map((c) => `/uae-experiences/${c.slug}/`),
     '/guides/',
     ...Object.values(TRUST_PAGES).map((t) => t.url),
     ...getActivePackages().map((p) => p.url),

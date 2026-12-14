@@ -264,6 +264,10 @@ export function ServicesIndexView({ breadcrumbs }: { breadcrumbs: BreadcrumbItem
       </section>
 
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-wrap gap-3 text-sm font-semibold">
+          <a href="/uae-experiences/" className="inline-flex items-center min-h-[44px] px-5 rounded-full border border-[#ECEEF2] hover:border-[#C31A20]">UAE tours &amp; experiences</a>
+          <a href="/luxury-hotels-uae/" className="inline-flex items-center min-h-[44px] px-5 rounded-full border border-[#ECEEF2] hover:border-[#C31A20]">Luxury hotels in the UAE</a>
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES.map((service, idx) => (
             <ServiceCard key={service.slug} service={service} lazy={idx > 5} />
