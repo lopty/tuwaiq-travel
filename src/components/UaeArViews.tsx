@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { AR_CATEGORIES, AR_EXPERIENCE_GUIDE, AR_HOTELS, AR_HOTEL_GUIDE, AR_SAUDI, type ArEntry } from '../data/uaeArabic';
-import type { GuideSection } from '../data/uaeDetails';
+import type { GuideSection, UaeDetail } from '../data/uaeDetails';
+import { attractionBySlug, attractionsIn } from '../data/uaeAttractions';
 import { UAE_CATEGORIES, UAE_EMIRATES, UAE_HOTELS } from '../data/uaeExperiences';
 import { COMPANY } from '../data/siteConfig';
 import type { BreadcrumbItem } from '../lib/seo';
@@ -158,7 +159,7 @@ export function ArExperiencesView({ breadcrumbs }: { breadcrumbs: BreadcrumbItem
   );
 }
 
-function Detail({ detail, subject, button, items }: { detail: ArEntry; subject: string; button: string; items?: string[] }) {
+function Detail({ detail, subject, button, items }: { detail: UaeDetail; subject: string; button: string; items?: string[] }) {
   return (
     <div className="space-y-6">
       {detail.closed && <p role="status" className="max-w-3xl rounded-xl border border-[#E7C9A0] bg-[#FFF7EA] p-4 text-sm font-medium text-[#5C3B07]">{detail.closed}</p>}
@@ -179,7 +180,7 @@ function Detail({ detail, subject, button, items }: { detail: ArEntry; subject: 
       )}
       <div className="flex flex-wrap items-center gap-3">
         <BookingContactButton subject={subject} label={button} className={BUTTON} />
-        <span className="text-sm font-semibold">{detail.closed ? 'نرد عليك بالفنادق المفتوحة' : PRICE}</span>
+        <span className="text-sm font-semibold">{detail.closed ? 'نرد عليك بالمتاح حالياً' : PRICE}</span>
       </div>
       <Questions faqs={detail.faqs} />
     </div>
@@ -218,6 +219,7 @@ export function ArExperienceView({ slug, breadcrumbs }: { slug: string; breadcru
       <Hero breadcrumbs={breadcrumbs} title={ar.h1} lead="بترتيب من طويق للسفر في دبي" image={category.image} imageAlt={ar.imageAlt} />
       <section className={WRAP}>
         <Detail detail={ar} subject={`${ar.name} (الإمارات)`} button="احجز الآن" items={ar.items} />
+        {attractionsIn(slug).length > 0 && <Related title="تعرف على كل تجربة" links={attractionsIn(slug).map((a) => ({ href: `/ar/uae-experiences/${a.slug}/`, label: a.nameAr }))} />}
         <Related title="تجارب أخرى" links={[...all.filter((c) => c.slug !== slug).map((c) => ({ href: `/ar/uae-experiences/${c.slug}/`, label: AR_CATEGORIES[c.slug].name })), { href: '/ar/luxury-hotels-uae/', label: 'الفنادق الفاخرة' }]} />
       </section>
     </ArLayout>
@@ -236,6 +238,22 @@ export function ArSaudiView({ breadcrumbs }: { breadcrumbs: BreadcrumbItem[] }) 
           <a href="/ar/uae-experiences/" className={MORE}>الجولات والأنشطة</a>
         </div>
         <Questions faqs={AR_SAUDI.faqs} />
+      </section>
+    </ArLayout>
+  );
+}
+
+export function ArAttractionView({ slug, breadcrumbs }: { slug: string; breadcrumbs: BreadcrumbItem[] }) {
+  const attraction = attractionBySlug(slug)!;
+  const category = [...UAE_CATEGORIES, ...UAE_EMIRATES].find((c) => c.slug === attraction.category)!;
+  const detail = attraction.ar;
+  const siblings = attractionsIn(category.slug).filter((a) => a.slug !== slug);
+  return (
+    <ArLayout english={`/uae-experiences/${slug}/`}>
+      <Hero breadcrumbs={breadcrumbs} title={detail.h1} lead={`${AR_CATEGORIES[category.slug].name}، بترتيب من طويق للسفر`} image={category.image} imageAlt={AR_CATEGORIES[category.slug].imageAlt} />
+      <section className={WRAP}>
+        <Detail detail={detail} subject={detail.closed ? `بدائل عن ${attraction.nameAr}` : `${attraction.nameAr} (الإمارات)`} button={detail.closed ? 'اطلب البدائل' : 'احجز الآن'} />
+        <Related title="تجارب ذات صلة" links={[...siblings.map((a) => ({ href: `/ar/uae-experiences/${a.slug}/`, label: a.nameAr })), { href: `/ar/uae-experiences/${category.slug}/`, label: AR_CATEGORIES[category.slug].name }, { href: '/ar/uae-experiences/', label: 'كل الأنشطة' }, { href: '/ar/luxury-hotels-uae/', label: 'الفنادق الفاخرة' }]} />
       </section>
     </ArLayout>
   );

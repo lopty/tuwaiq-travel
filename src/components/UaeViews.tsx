@@ -1,4 +1,5 @@
 import { EXPERIENCE_DETAILS, EXPERIENCE_GUIDE, HOTEL_DETAILS, HOTEL_GUIDE, type GuideSection, type UaeDetail } from '../data/uaeDetails';
+import { attractionBySlug, attractionsIn } from '../data/uaeAttractions';
 import { UAE_CATEGORIES, UAE_EMIRATES, UAE_HOTELS, type UaeCategory, type UaeHotel } from '../data/uaeExperiences';
 import type { BreadcrumbItem } from '../lib/seo';
 import { BookingContactButton } from './BookingContactButton';
@@ -141,7 +142,7 @@ function DetailBody({ detail, subject, buttonLabel, items }: { detail: UaeDetail
       )}
       <div className="flex flex-wrap items-center gap-3">
         <BookingContactButton subject={subject} label={buttonLabel} className={BUTTON} />
-        <span className="text-sm font-semibold text-[#111318]">{detail.closed ? 'We reply with open hotels' : 'Price on request'}</span>
+        <span className="text-sm font-semibold text-[#111318]">{detail.closed ? 'We reply with what is open' : 'Price on request'}</span>
       </div>
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-[#111318]">Common questions</h2>
@@ -188,7 +189,24 @@ export function UaeExperienceView({ slug, breadcrumbs }: { slug: string; breadcr
       <Hero breadcrumbs={breadcrumbs} title={detail.h1} lead="Arranged by Tuwaiq Travel from Dubai" image={category.image} imageAlt={category.imageAlt} />
       <section className={WRAP}>
         <DetailBody detail={detail} subject={`${category.name} (UAE)`} buttonLabel="Book now" items={category.items} />
+        {attractionsIn(slug).length > 0 && <Related title="Read about each one" links={attractionsIn(slug).map((a) => ({ href: `/uae-experiences/${a.slug}/`, label: a.name }))} />}
         <Related title="More experiences" links={[...all.filter((c) => c.slug !== slug).map((c) => ({ href: `/uae-experiences/${c.slug}/`, label: c.name })), { href: '/luxury-hotels-uae/', label: 'Luxury hotels in the UAE' }]} />
+      </section>
+    </Layout>
+  );
+}
+
+export function UaeAttractionView({ slug, breadcrumbs }: { slug: string; breadcrumbs: BreadcrumbItem[] }) {
+  const attraction = attractionBySlug(slug)!;
+  const category = [...UAE_CATEGORIES, ...UAE_EMIRATES].find((c) => c.slug === attraction.category)!;
+  const detail = attraction.en;
+  const siblings = attractionsIn(category.slug).filter((a) => a.slug !== slug);
+  return (
+    <Layout currentPath="/uae-experiences/">
+      <Hero breadcrumbs={breadcrumbs} title={detail.h1} lead={`${category.name}, arranged by Tuwaiq Travel`} image={category.image} imageAlt={category.imageAlt} />
+      <section className={WRAP}>
+        <DetailBody detail={detail} subject={detail.closed ? `Alternatives to ${attraction.name}` : `${attraction.name} (UAE)`} buttonLabel={detail.closed ? 'Ask for alternatives' : 'Book now'} />
+        <Related title="Related experiences" links={[...siblings.map((a) => ({ href: `/uae-experiences/${a.slug}/`, label: a.name })), { href: `/uae-experiences/${category.slug}/`, label: category.name }, { href: '/uae-experiences/', label: 'All UAE experiences' }, { href: '/luxury-hotels-uae/', label: 'Luxury hotels in the UAE' }]} />
       </section>
     </Layout>
   );

@@ -1,3 +1,4 @@
+import { ATTRACTIONS, attractionBySlug } from './uaeAttractions';
 import { AR_CATEGORIES, AR_HOTELS, AR_SAUDI } from './uaeArabic';
 import { EXPERIENCE_DETAILS, HOTEL_DETAILS } from './uaeDetails';
 import { UAE_CATEGORIES, UAE_EMIRATES, UAE_HOTELS } from './uaeExperiences';
@@ -43,6 +44,7 @@ export type ResolvedRoute =
   | { kind: 'uae-experience'; slug: string; meta: PageMeta }
   | { kind: 'ar-hotels' | 'ar-experiences' | 'ar-saudi'; meta: PageMeta }
   | { kind: 'ar-hotel' | 'ar-experience'; slug: string; meta: PageMeta }
+  | { kind: 'uae-attraction' | 'ar-attraction'; slug: string; meta: PageMeta }
   | { kind: 'guides-index'; meta: PageMeta }
   | { kind: 'trust'; slug: TrustSlug; meta: PageMeta }
   | { kind: 'package-detail'; pkg: TravelPackage; meta: PageMeta }
@@ -202,7 +204,15 @@ function bilingualPaths(): string[] {
     '/saudi-travellers-dubai/',
     ...UAE_HOTELS.map((h) => `/luxury-hotels-uae/${h.slug}/`),
     ...[...UAE_CATEGORIES, ...UAE_EMIRATES].map((c) => `/uae-experiences/${c.slug}/`),
+    ...ATTRACTIONS.map((a) => `/uae-experiences/${a.slug}/`),
   ];
+}
+
+function attractionSchema(slug: string, path: string, lang: 'en' | 'ar'): Record<string, unknown> {
+  const a = attractionBySlug(slug)!;
+  const category = [...UAE_CATEGORIES, ...UAE_EMIRATES].find((c) => c.slug === a.category)!;
+  const text = a[lang];
+  return { '@context': 'https://schema.org', '@type': 'Service', name: text.h1, serviceType: lang === 'ar' ? a.nameAr : a.name, inLanguage: lang, description: text.paragraphs[0], url: `${SITE_URL}${path}`, image: `${SITE_URL}${category.image}`, areaServed: { '@type': 'Country', name: 'United Arab Emirates' }, provider: { '@type': 'TravelAgency', name: 'Tuwaiq Travel & Tourism LLC', url: SITE_URL } };
 }
 
 function resolveArabic(path: string): ResolvedRoute | null {
@@ -235,6 +245,12 @@ function resolveArabic(path: string): ResolvedRoute | null {
       { '@context': 'https://schema.org', '@type': 'Hotel', name: ar.name, alternateName: hotel.name, inLanguage: 'ar', description: ar.paragraphs[0], url: `${SITE_URL}${path}`, image: `${SITE_URL}${hotel.image}`, address: { '@type': 'PostalAddress', addressLocality: ar.area, addressCountry: 'AE' } },
       buildFaqSchema(ar.faqs),
     ]) };
+  }
+  const attraction = attractionBySlug(slug);
+  if (attraction) {
+    const parent = [...UAE_CATEGORIES, ...UAE_EMIRATES].find((c) => c.slug === attraction.category)!;
+    const trail = [home, hub, { name: AR_CATEGORIES[parent.slug].name, url: `/ar/uae-experiences/${parent.slug}/` }, { name: attraction.nameAr, url: path }];
+    return { kind: 'ar-attraction', slug, meta: meta(attraction.ar.seoTitle, attraction.ar.seoDescription, parent.image, AR_CATEGORIES[parent.slug].imageAlt, trail, [attractionSchema(slug, path, 'ar'), buildFaqSchema(attraction.ar.faqs)]) };
   }
   const ar = AR_CATEGORIES[slug];
   const category = [...UAE_CATEGORIES, ...UAE_EMIRATES].find((c) => c.slug === slug)!;
@@ -468,6 +484,30 @@ function resolveEnglish(path: string): ResolvedRoute {
     };
   }
 
+  const single = path.startsWith('/uae-experiences/') ? attractionBySlug(path.split('/')[2]) : undefined;
+  if (single && path === `/uae-experiences/${single.slug}/`) {
+    const parent = [...UAE_CATEGORIES, ...UAE_EMIRATES].find((c) => c.slug === single.category)!;
+    const breadcrumbs = [
+      { name: 'Home', url: '/' },
+      { name: 'UAE Experiences', url: '/uae-experiences/' },
+      { name: parent.name, url: `/uae-experiences/${parent.slug}/` },
+      { name: single.name, url: path },
+    ];
+    return {
+      kind: 'uae-attraction',
+      slug: single.slug,
+      meta: {
+        path,
+        title: single.en.seoTitle,
+        description: single.en.seoDescription,
+        image: parent.image,
+        imageAlt: parent.imageAlt,
+        breadcrumbs,
+        schemas: [buildTravelAgencySchema(), attractionSchema(single.slug, path, 'en'), buildFaqSchema(single.en.faqs), buildBreadcrumbSchema(breadcrumbs)],
+      },
+    };
+  }
+
   if (path === '/guides/') {
     return {
       kind: 'guides-index',
@@ -680,6 +720,7 @@ export function getAllStaticRoutes(): string[] {
     ...bilingualPaths().map((p) => `/ar${p}`),
     ...UAE_HOTELS.map((h) => `/luxury-hotels-uae/${h.slug}/`),
     ...[...UAE_CATEGORIES, ...UAE_EMIRATES].map((c) => `/uae-experiences/${c.slug}/`),
+    ...ATTRACTIONS.map((a) => `/uae-experiences/${a.slug}/`),
     '/guides/',
     ...Object.values(TRUST_PAGES).map((t) => t.url),
     ...getActivePackages().map((p) => p.url),

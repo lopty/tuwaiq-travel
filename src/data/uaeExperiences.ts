@@ -31,7 +31,7 @@ export const UAE_CATEGORIES: UaeCategory[] = [
   { slug: 'theme-parks', name: 'Theme Parks', image: img('theme-parks'), imageAlt: 'Classic blue sports car on display at Ferrari World Abu Dhabi',
     items: ['Ferrari World', 'IMG Worlds of Adventure', 'Snow Abu Dhabi', 'iFly Dubai', 'AYA Universe Dubai'] },
   { slug: 'water-parks', name: 'Water Parks', image: img('water-parks'), imageAlt: 'Slides and pools at Aquaventure on Palm Jumeirah',
-    items: ['Atlantis Aquaventure', 'Wild Wadi', 'Yas Water World', 'Legoland Water Park', 'The Lost Chambers Aquarium'] },
+    items: ['Atlantis Aquaventure', 'Wild Wadi', 'Yas Water World', 'Legoland Water Park', 'Lost World Aquarium (The Lost Chambers)'] },
   { slug: 'dhow-cruises', name: 'Dhow Dinner Cruises', image: img('dhow-cruises'), imageAlt: 'Dubai Marina towers seen from the water',
     items: ['Dinner cruise in Dubai Marina', 'Dinner cruise on Dubai Creek', 'Dhow cruise in Abu Dhabi', 'Musandam Dibba tour', 'Khasab tour in Oman'] },
   { slug: 'yachts', name: 'Yachts & Boat Cruises', image: img('yachts'), imageAlt: 'Motor yachts moored in front of Burj Al Arab',
@@ -39,7 +39,7 @@ export const UAE_CATEGORIES: UaeCategory[] = [
   { slug: 'water-activities', name: 'Water Activities', image: img('water-activities'), imageAlt: 'Palm Jumeirah beachfront seen from the sea',
     items: ['Kayaking', 'Parasailing', 'Deep sea fishing', 'Surfing'] },
   { slug: 'adventure', name: 'Adventure & Thrills', image: img('adventure'), imageAlt: 'Skydivers above Palm Jumeirah',
-    items: ['Desert buggy driving', 'Dinner in the Sky', 'Camel riding', 'Deep Dive Dubai', 'Jebel Jais zipline'] },
+    items: ['Desert buggy driving', 'Dinner in the Sky', 'Camel riding', 'Deep Dive Dubai', 'Jebel Jais zipline (closed for now)'] },
   { slug: 'helicopter-balloon', name: 'Helicopter & Hot Air Balloon', image: img('helicopter-balloon'), imageAlt: 'Red helicopter on a helipad at JBR',
     items: ['Helicopter tour of Dubai', 'Private helicopter tour', 'Hot air balloon flight', 'Private balloon flight', 'Breakfast in the Sky with a balloon flight'] },
   { slug: 'city-tours', name: 'City Tours', image: img('city-tours'), imageAlt: 'Old watchtower in the Al Fahidi district of Dubai',
@@ -58,7 +58,7 @@ export const UAE_EMIRATES: UaeCategory[] = [
   { slug: 'abu-dhabi', name: 'Abu Dhabi', image: img('abu-dhabi'), imageAlt: 'Palm-lined walkway towards Sheikh Zayed Grand Mosque',
     items: ['Desert safari', 'Snow Abu Dhabi', 'Full day city tour', 'Louvre Abu Dhabi', 'Transfers to and from Dubai'] },
   { slug: 'ras-al-khaimah', name: 'Ras Al Khaimah', image: img('ras-al-khaimah'), imageAlt: 'Jebel Jais mountain under a wide sky',
-    items: ['Desert safari with dinner', 'City tour', 'Jebel Jais zipline', 'Sunrise hot air balloon', 'Dubai Fountain lake ride from Ras Al Khaimah'] },
+    items: ['Desert safari with dinner', 'City tour', 'Jebel Jais zipline (closed for now)', 'Sunrise hot air balloon', 'Dubai Fountain lake ride from Ras Al Khaimah'] },
 ];
 
 export const UAE_HOTELS: UaeHotel[] = [

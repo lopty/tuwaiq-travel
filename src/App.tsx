@@ -18,8 +18,8 @@ import {
   TrustPageView,
 } from './components/IndexAndTrustViews';
 import { Layout } from './components/Layout';
-import { ArExperienceView, ArExperiencesView, ArHotelView, ArHotelsView, ArSaudiView } from './components/UaeArViews';
-import { UaeExperienceView, UaeExperiencesView, UaeHotelView, UaeHotelsView } from './components/UaeViews';
+import { ArAttractionView, ArExperienceView, ArExperiencesView, ArHotelView, ArHotelsView, ArSaudiView } from './components/UaeArViews';
+import { UaeAttractionView, UaeExperienceView, UaeExperiencesView, UaeHotelView, UaeHotelsView } from './components/UaeViews';
 import { CarRentalView } from './components/CarRentalView';
 
 export default function App({ initialPath }: { initialPath?: string }) {
@@ -63,6 +63,10 @@ export default function App({ initialPath }: { initialPath?: string }) {
       return <ArHotelView slug={route.slug} breadcrumbs={route.meta.breadcrumbs} />;
     case 'ar-experience':
       return <ArExperienceView slug={route.slug} breadcrumbs={route.meta.breadcrumbs} />;
+    case 'uae-attraction':
+      return <UaeAttractionView slug={route.slug} breadcrumbs={route.meta.breadcrumbs} />;
+    case 'ar-attraction':
+      return <ArAttractionView slug={route.slug} breadcrumbs={route.meta.breadcrumbs} />;
     case 'guides-index':
       return <GuidesIndexView breadcrumbs={route.meta.breadcrumbs} />;
     case 'trust':
