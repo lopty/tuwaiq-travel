@@ -264,6 +264,9 @@ export function BuyerQueryView({
             {page.h1}
           </h1>
           <p className="mt-3 text-[16px] sm:text-[17px] text-[#2F3440] leading-[1.8]">{page.intro}</p>
+          {page.slug === 'saudi-travellers-dubai' && (
+            <a href="/ar/saudi-travellers-dubai/" lang="ar" hrefLang="ar" className="inline-block mt-3 text-sm font-semibold underline">العربية</a>
+          )}
 
           <div className="mt-12">
             <ArticleBody sections={page.bodySections} />

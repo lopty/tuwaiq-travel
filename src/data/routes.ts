@@ -1,3 +1,4 @@
+import { AR_CATEGORIES, AR_HOTELS, AR_SAUDI } from './uaeArabic';
 import { EXPERIENCE_DETAILS, HOTEL_DETAILS } from './uaeDetails';
 import { UAE_CATEGORIES, UAE_EMIRATES, UAE_HOTELS } from './uaeExperiences';
 import { INDIA_TRAVEL } from '../components/IndiaTravelResource';
@@ -40,6 +41,8 @@ export type ResolvedRoute =
   | { kind: 'uae-hotels'; meta: PageMeta }
   | { kind: 'uae-hotel'; slug: string; meta: PageMeta }
   | { kind: 'uae-experience'; slug: string; meta: PageMeta }
+  | { kind: 'ar-hotels' | 'ar-experiences' | 'ar-saudi'; meta: PageMeta }
+  | { kind: 'ar-hotel' | 'ar-experience'; slug: string; meta: PageMeta }
   | { kind: 'guides-index'; meta: PageMeta }
   | { kind: 'trust'; slug: TrustSlug; meta: PageMeta }
   | { kind: 'package-detail'; pkg: TravelPackage; meta: PageMeta }
@@ -191,8 +194,68 @@ export function normalizePathname(raw: string): string {
   return clean.endsWith('/') ? clean : `${clean}/`;
 }
 
+/** English paths that also exist in Arabic under /ar. */
+function bilingualPaths(): string[] {
+  return [
+    '/uae-experiences/',
+    '/luxury-hotels-uae/',
+    '/saudi-travellers-dubai/',
+    ...UAE_HOTELS.map((h) => `/luxury-hotels-uae/${h.slug}/`),
+    ...[...UAE_CATEGORIES, ...UAE_EMIRATES].map((c) => `/uae-experiences/${c.slug}/`),
+  ];
+}
+
+function resolveArabic(path: string): ResolvedRoute | null {
+  const en = path.slice(3);
+  if (!bilingualPaths().includes(en)) return null;
+  const home = { name: 'الرئيسية', url: '/' };
+  const hub = en.startsWith('/luxury-hotels-uae/')
+    ? { name: 'الفنادق الفاخرة', url: '/ar/luxury-hotels-uae/' }
+    : { name: 'الجولات والأنشطة', url: '/ar/uae-experiences/' };
+  const meta = (title: string, description: string, image: string, imageAlt: string, breadcrumbs: { name: string; url: string }[], schemas: Record<string, unknown>[]): PageMeta => ({
+    path, title, description, image, imageAlt, breadcrumbs, lang: 'ar', alternates: { en, ar: path },
+    schemas: [buildTravelAgencySchema(), ...schemas, buildBreadcrumbSchema(breadcrumbs)],
+  });
+
+  if (en === '/luxury-hotels-uae/') {
+    return { kind: 'ar-hotels', meta: meta('الفنادق الفاخرة في دبي وأبوظبي | طويق', 'أتلانتس ذا رويال وقصر الإمارات ومنتجعات الصحراء وغيرها. أرسل تواريخك وتسعّر لك طويق للسفر.', '/images/uae/burj-al-arab.webp', 'برج العرب مضاءً ليلاً', [home, hub], []) };
+  }
+  if (en === '/uae-experiences/') {
+    return { kind: 'ar-experiences', meta: meta('الجولات والأنشطة في الإمارات | طويق', 'سفاري وداو ويخوت ومدن ملاهٍ وجولات في دبي وأبوظبي ورأس الخيمة. اطلب السعر من طويق.', '/images/uae/desert-safari.webp', 'سفاري الصحراء وقت الغروب', [home, hub], []) };
+  }
+  if (en === '/saudi-travellers-dubai/') {
+    return { kind: 'ar-saudi', meta: meta(AR_SAUDI.seoTitle, AR_SAUDI.seoDescription, '/images/destinations/uae.webp', 'أبراج مرسى دبي', [home, { name: 'للزوار من السعودية', url: path }], [buildFaqSchema(AR_SAUDI.faqs)]) };
+  }
+  const slug = en.split('/')[2];
+  const crumbs = (name: string) => [home, hub, { name, url: path }];
+  if (en.startsWith('/luxury-hotels-uae/')) {
+    const ar = AR_HOTELS[slug];
+    const hotel = UAE_HOTELS.find((h) => h.slug === slug)!;
+    return { kind: 'ar-hotel', slug, meta: meta(ar.seoTitle, ar.seoDescription, hotel.image, ar.imageAlt, crumbs(ar.name), [
+      { '@context': 'https://schema.org', '@type': 'Hotel', name: ar.name, alternateName: hotel.name, inLanguage: 'ar', description: ar.paragraphs[0], url: `${SITE_URL}${path}`, image: `${SITE_URL}${hotel.image}`, address: { '@type': 'PostalAddress', addressLocality: ar.area, addressCountry: 'AE' } },
+      buildFaqSchema(ar.faqs),
+    ]) };
+  }
+  const ar = AR_CATEGORIES[slug];
+  const category = [...UAE_CATEGORIES, ...UAE_EMIRATES].find((c) => c.slug === slug)!;
+  return { kind: 'ar-experience', slug, meta: meta(ar.seoTitle, ar.seoDescription, category.image, ar.imageAlt, crumbs(ar.name), [
+    { '@context': 'https://schema.org', '@type': 'Service', name: ar.h1, serviceType: ar.name, inLanguage: 'ar', description: ar.paragraphs[0], url: `${SITE_URL}${path}`, image: `${SITE_URL}${category.image}`, areaServed: { '@type': 'Country', name: 'United Arab Emirates' }, provider: { '@type': 'TravelAgency', name: 'Tuwaiq Travel & Tourism LLC', url: SITE_URL } },
+    buildFaqSchema(ar.faqs),
+  ]) };
+}
+
 export function resolveRoute(rawPath: string): ResolvedRoute {
   const path = normalizePathname(rawPath);
+  if (path.startsWith('/ar/')) {
+    const arabic = resolveArabic(path);
+    if (arabic) return arabic;
+  }
+  const route = resolveEnglish(path);
+  if (bilingualPaths().includes(path)) route.meta.alternates = { en: path, ar: `/ar${path}` };
+  return route;
+}
+
+function resolveEnglish(path: string): ResolvedRoute {
   if (path === INDIA_TRAVEL.path) {
     const breadcrumbs = [{ name: 'Home', url: '/' }, { name: 'India travel planning', url: path }];
     return { kind: 'india-travel-resource', meta: { path, title: INDIA_TRAVEL.title, description: INDIA_TRAVEL.description, image: '/images/hero/dubai-skyline-twilight.webp', imageAlt: 'Dubai skyline at twilight', breadcrumbs, schemas: [buildTravelAgencySchema(), buildBreadcrumbSchema(breadcrumbs), buildFaqSchema(INDIA_TRAVEL.faqs.map(({q,a}) => ({question:q,answer:a})))] } };
@@ -614,6 +677,7 @@ export function getAllStaticRoutes(): string[] {
     '/services/',
     '/uae-experiences/',
     '/luxury-hotels-uae/',
+    ...bilingualPaths().map((p) => `/ar${p}`),
     ...UAE_HOTELS.map((h) => `/luxury-hotels-uae/${h.slug}/`),
     ...[...UAE_CATEGORIES, ...UAE_EMIRATES].map((c) => `/uae-experiences/${c.slug}/`),
     '/guides/',

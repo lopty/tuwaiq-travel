@@ -35,6 +35,7 @@ async function prerender() {
       .replace(/<meta\s+property="og:image"[^>]*>/i, '')
       .replace('<!--SSR_HEAD-->', headTags)
       .replace('<!--SSR_APP-->', html);
+    if (meta.lang === 'ar') outHtml = outHtml.replace('<html lang="en">', '<html lang="ar" dir="rtl">');
 
     if (route === '/') {
       fs.writeFileSync(path.join(distDir, 'index.html'), outHtml, 'utf-8');

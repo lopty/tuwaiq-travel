@@ -17,6 +17,10 @@ export interface PageMeta {
   ogType?: 'website' | 'article';
   breadcrumbs: BreadcrumbItem[];
   schemas: Record<string, unknown>[];
+  /** Set to 'ar' for right-to-left Arabic pages. */
+  lang?: 'ar';
+  /** The same page in both languages, as site paths. */
+  alternates?: { en: string; ar: string };
 }
 
 export function buildTravelAgencySchema(): Record<string, unknown> {
@@ -188,8 +192,16 @@ export function renderMetaHeadHtml(meta: PageMeta): string {
 
   return [
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
-    `<link rel="alternate" hreflang="en-ae" href="${escapeHtml(canonicalUrl)}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalUrl)}" />`,
+    ...(meta.alternates
+      ? [
+          `<link rel="alternate" hreflang="en-ae" href="${escapeHtml(SITE_URL + meta.alternates.en)}" />`,
+          `<link rel="alternate" hreflang="ar" href="${escapeHtml(SITE_URL + meta.alternates.ar)}" />`,
+          `<link rel="alternate" hreflang="x-default" href="${escapeHtml(SITE_URL + meta.alternates.en)}" />`,
+        ]
+      : [
+          `<link rel="alternate" hreflang="en-ae" href="${escapeHtml(canonicalUrl)}" />`,
+          `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalUrl)}" />`,
+        ]),
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
     `<meta property="og:site_name" content="${escapeHtml(COMPANY.legalName)}" />`,
     `<meta property="og:type" content="${meta.ogType || 'website'}" />`,

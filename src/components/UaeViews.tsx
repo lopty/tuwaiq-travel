@@ -23,6 +23,7 @@ function Hero({ breadcrumbs, title, lead, image, imageAlt }: { breadcrumbs: Brea
         </nav>
         <h1 className="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-white">{title}</h1>
         <p className="mt-2 max-w-2xl text-sm sm:text-base text-white">{lead}</p>
+        <a href={`/ar${breadcrumbs[breadcrumbs.length - 1].url}`} lang="ar" hrefLang="ar" className="inline-block mt-3 text-sm font-semibold underline">العربية</a>
       </div>
     </section>
   );

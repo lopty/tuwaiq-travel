@@ -19,6 +19,33 @@
 (function () {
   'use strict';
   var C = window.SITE_LEADS || {};
+  var AR = document.documentElement.lang === 'ar';
+  var ARABIC = {
+    'YOUR NEXT TRIP STARTS HERE': 'رحلتك تبدأ من هنا',
+    'Your details, please.': 'بياناتك من فضلك',
+    'You selected': 'اختيارك',
+    'Your name': 'الاسم',
+    'Phone number': 'رقم الهاتف',
+    'Email (optional)': 'البريد الإلكتروني (اختياري)',
+    'We keep these details so our team can follow up on your enquiry. We do not sell or share them.': 'نحتفظ بهذه البيانات ليتابع فريقنا طلبك، ولا نبيعها ولا نشاركها.',
+    'Privacy': 'الخصوصية',
+    'THANK YOU': 'شكراً لك',
+    'Continue on WhatsApp': 'المتابعة عبر واتساب',
+    'Call us on': 'اتصل بنا على',
+    'Close': 'إغلاق',
+    'Please enter your name.': 'يرجى كتابة الاسم.',
+    'Please enter a valid phone number, including the country code.': 'يرجى كتابة رقم هاتف صحيح مع رمز الدولة.',
+    'Please check your email address.': 'يرجى التحقق من البريد الإلكتروني.',
+    'Starting your call. If nothing happened, tap the number below.': 'جارٍ الاتصال. إن لم يحدث شيء فاضغط على الرقم أدناه.',
+    'Opening WhatsApp. If it did not open, use the button below.': 'جارٍ فتح واتساب. إن لم يفتح فاستخدم الزر أدناه.',
+    'Your enquiry has been saved.': 'تم حفظ طلبك.',
+    'We could not confirm your enquiry was saved. Please send it on WhatsApp or call us.': 'لم نتمكن من تأكيد حفظ طلبك. يرجى إرساله عبر واتساب أو الاتصال بنا.',
+    'Call us now': 'اتصل بنا الآن',
+    'Message us on WhatsApp': 'راسلنا على واتساب',
+    'Send on WhatsApp': 'أرسل عبر واتساب',
+    'No WhatsApp? Call us': 'لا يوجد واتساب؟ اتصل بنا'
+  };
+  function t(text) { return AR && ARABIC[text] ? ARABIC[text] : text; }
   var CONTACT_KEY = 'site-leads-contact';
   var QUEUE_KEY = 'site-leads-queue';
   var SENT_KEY = 'site-leads-sent';
@@ -156,8 +183,9 @@
   }
 
   function composeMessage(f, waText) {
-    var base = waText || (C.greeting || 'Hi, I am from your website.') + (f.subject ? '\nI would like to enquire about: ' + f.subject : '');
-    var lines = [base, '', 'Name: ' + f.name];
+    var base = waText || (AR ? 'السلام عليكم، أتواصل معكم من موقعكم.' + (f.subject ? '\nأود الاستفسار عن: ' + f.subject : '')
+      : (C.greeting || 'Hi, I am from your website.') + (f.subject ? '\nI would like to enquire about: ' + f.subject : ''));
+    var lines = [base, '', (AR ? 'الاسم: ' : 'Name: ') + f.name];
     var labels = fieldLabels();
     ['interest', 'timeframe', 'travellers', 'budget', 'notes'].forEach(function (k) {
       var v = clean(f[k], 400);
@@ -229,6 +257,7 @@
   function buildDialog() {
     var realEstate = C.kind === 'realestate';
     dialog = el('dialog', { class: 'sl-dialog', 'aria-labelledby': 'sl-title' });
+    if (AR) dialog.setAttribute('dir', 'rtl');
     form = el('form', { class: 'sl-form', novalidate: '' });
 
     var closeBtn = el('button', { type: 'button', class: 'sl-close', 'aria-label': 'Close' });
@@ -238,17 +267,17 @@
     var trap = el('input', { type: 'text', name: 'company_website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', class: 'sl-trap' });
 
     var privacy = el('p', { class: 'sl-privacy' });
-    privacy.innerHTML = 'We keep these details so our team can follow up on your enquiry. We do not sell or share them.' +
-      (C.privacyUrl ? ' <a href="' + C.privacyUrl + '">Privacy</a>' : '');
+    privacy.innerHTML = t('We keep these details so our team can follow up on your enquiry. We do not sell or share them.') +
+      (C.privacyUrl ? ' <a href="' + C.privacyUrl + '">' + t('Privacy') + '</a>' : '');
 
     var T = C.text || {};
     form.append(
-      el('span', { class: 'sl-eyebrow', text: T.eyebrow || (realEstate ? 'SPEAK WITH OUR PROPERTY TEAM' : 'YOUR NEXT TRIP STARTS HERE') }),
-      el('h2', { id: 'sl-title', text: T.title || (realEstate ? 'A few details first.' : 'Your details, please.') }),
-      el('div', { class: 'sl-subject', hidden: '' }, [el('span', { text: T.subjectLabel || (realEstate ? 'Your enquiry' : 'You selected') }), el('strong', { 'data-sl-subject': '' })]),
-      field('sl-name', 'Your name', el('input', { id: 'sl-name', name: 'name', type: 'text', required: '', minlength: '2', maxlength: '100', autocomplete: 'name' })),
-      field('sl-phone', 'Phone number', el('input', { id: 'sl-phone', name: 'phone', type: 'tel', required: '', maxlength: '30', autocomplete: 'tel', inputmode: 'tel' })),
-      field('sl-email', 'Email (optional)', el('input', { id: 'sl-email', name: 'email', type: 'email', maxlength: '200', autocomplete: 'email' })),
+      el('span', { class: 'sl-eyebrow', text: T.eyebrow || (realEstate ? 'SPEAK WITH OUR PROPERTY TEAM' : t('YOUR NEXT TRIP STARTS HERE')) }),
+      el('h2', { id: 'sl-title', text: T.title || (realEstate ? 'A few details first.' : t('Your details, please.')) }),
+      el('div', { class: 'sl-subject', hidden: '' }, [el('span', { text: T.subjectLabel || (realEstate ? 'Your enquiry' : t('You selected')) }), el('strong', { 'data-sl-subject': '' })]),
+      field('sl-name', t('Your name'), el('input', { id: 'sl-name', name: 'name', type: 'text', required: '', minlength: '2', maxlength: '100', autocomplete: 'name' })),
+      field('sl-phone', t('Phone number'), el('input', { id: 'sl-phone', name: 'phone', type: 'tel', required: '', maxlength: '30', autocomplete: 'tel', inputmode: 'tel' })),
+      field('sl-email', t('Email (optional)'), el('input', { id: 'sl-email', name: 'email', type: 'email', maxlength: '200', autocomplete: 'email' })),
       trap,
       el('p', { class: 'sl-error', role: 'alert', hidden: '' }),
       el('button', { type: 'submit', class: 'sl-submit', 'data-sl-submit': '' }),
@@ -258,12 +287,12 @@
 
     var arrow = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var done = el('div', { class: 'sl-done', hidden: '' }, [
-      el('span', { class: 'sl-eyebrow', text: 'THANK YOU' }),
+      el('span', { class: 'sl-eyebrow', text: t('THANK YOU') }),
       el('h2', { 'data-sl-thanks': '' }),
       el('p', { 'data-sl-done-text': '' }),
-      el('a', { class: 'sl-submit', 'data-sl-wa': '', target: '_blank', rel: 'noopener', html: '<span>Continue on WhatsApp</span>' + arrow }),
-      el('a', { class: 'sl-choice', 'data-sl-tel': '', href: 'tel:' + (C.phoneTel || ''), html: '<span>Call us on <strong>' + (C.phoneDisplay || '') + '</strong></span>' + arrow }),
-      el('button', { type: 'button', class: 'sl-link', text: 'Close', 'data-sl-close': '' })
+      el('a', { class: 'sl-submit', 'data-sl-wa': '', target: '_blank', rel: 'noopener', html: '<span>' + t('Continue on WhatsApp') + '</span>' + arrow }),
+      el('a', { class: 'sl-choice', 'data-sl-tel': '', href: 'tel:' + (C.phoneTel || ''), html: '<span>' + t('Call us on') + ' <strong dir="ltr">' + (C.phoneDisplay || '') + '</strong></span>' + arrow }),
+      el('button', { type: 'button', class: 'sl-link', text: t('Close'), 'data-sl-close': '' })
     ]);
     done.querySelector('[data-sl-close]').addEventListener('click', function () { dialog.close(); });
     // The WhatsApp choice must not be re-intercepted by the link handler below.
@@ -277,7 +306,7 @@
 
   function showError(message) {
     var box = form.querySelector('.sl-error');
-    box.textContent = message;
+    box.textContent = t(message);
     box.hidden = !message;
   }
 
@@ -330,12 +359,12 @@
     }
     var waBtn = done.querySelector('[data-sl-wa]');
     waBtn.setAttribute('href', url);
-    done.querySelector('[data-sl-thanks]').textContent = 'Thank you, ' + f.name.split(' ')[0] + '.';
+    done.querySelector('[data-sl-thanks]').textContent = (AR ? 'شكراً لك، ' : 'Thank you, ') + f.name.split(' ')[0] + '.';
 
     var status = done.querySelector('[data-sl-done-text]');
     status.setAttribute('role', 'status');
-    status.textContent = formOnly ? 'Sending your request...' : (way === 'call' ? 'Starting your call. If nothing happened, tap the number below.' : 'Opening WhatsApp. If it did not open, use the button below.');
-    waBtn.querySelector('span').textContent = 'Continue on WhatsApp';
+    status.textContent = t(formOnly ? 'Sending your request...' : (way === 'call' ? 'Starting your call. If nothing happened, tap the number below.' : 'Opening WhatsApp. If it did not open, use the button below.'));
+    waBtn.querySelector('span').textContent = t('Continue on WhatsApp');
     // The CSS gives these buttons a display value, so hide them through style as well as the attribute.
     var showDirect = function (show) {
       [[waBtn, show], [tel, show && !formOnly]].forEach(function (p) { p[0].hidden = !p[1]; p[0].style.display = p[1] ? '' : 'none'; });
@@ -352,9 +381,9 @@
     state.submission = currentSubmission;
     var failed = function () {
       showDirect(true);
-      status.textContent = formOnly
+      status.textContent = t(formOnly
         ? 'We could not confirm your request was saved. Please send it on WhatsApp instead.'
-        : 'We could not confirm your enquiry was saved. Please send it on WhatsApp or call us.';
+        : 'We could not confirm your enquiry was saved. Please send it on WhatsApp or call us.');
     };
     var timer = setTimeout(function () {
       if (state.submission === currentSubmission) failed();
@@ -364,9 +393,9 @@
       if (state.submission !== currentSubmission) return;
       if (!saved) { failed(); return; }
       showDirect(!formOnly);
-      status.textContent = formOnly
+      status.textContent = t(formOnly
         ? 'We have your request. A member of our team will call you shortly.'
-        : 'Your enquiry has been saved.';
+        : 'Your enquiry has been saved.');
     });
   }
 
@@ -390,7 +419,7 @@
     var alt = form.querySelector('[data-sl-alt]');
     var setButton = function (button, way, label) {
       button.setAttribute('data-sl-way', way);
-      button.innerHTML = '<span>' + label + '</span>' + arrowIcon;
+      button.innerHTML = '<span>' + t(label) + '</span>' + arrowIcon;
     };
     // Someone who pressed a phone link gets Call first; everyone else gets WhatsApp first.
     if (state.callFirst) {

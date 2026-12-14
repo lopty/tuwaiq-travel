@@ -91,3 +91,7 @@
 .sl-dialog[open] { display: block; z-index: 2147483000; }
 
 button.sl-alt { width: 100%; margin-top: 10px; cursor: pointer; }
+[dir='rtl'].sl-dialog, [dir='rtl'] .sl-dialog { text-align: right; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+[dir='rtl'].sl-dialog .sl-close { right: auto; left: 16px; }
+[dir='rtl'].sl-dialog h2 { letter-spacing: 0; }
+[dir='rtl'].sl-dialog input[type='tel'] { direction: ltr; text-align: right; }
