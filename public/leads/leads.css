@@ -89,3 +89,5 @@
 /* Author display rules must never override form/choice visibility. */
 .sl-dialog [hidden], .sl-dialog[hidden], .sl-dialog:not([open]) { display: none !important; }
 .sl-dialog[open] { display: block; z-index: 2147483000; }
+
+button.sl-alt { width: 100%; margin-top: 10px; cursor: pointer; }
