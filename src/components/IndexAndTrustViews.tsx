@@ -1,3 +1,4 @@
+import { BookingPaymentInfo } from './PaymentMethods';
 import { useState } from 'react';
 import {
   ArrowRight,
@@ -796,6 +797,7 @@ export function TrustPageView({
 
         {slug === 'how-booking-works' && (
           <div className="space-y-8">
+            <BookingPaymentInfo />
             <p className="text-[16px] sm:text-[17px] text-[#2F3440] leading-[1.8]">
               We check availability with airlines, hotels and transfer companies before you confirm anything.
             </p>

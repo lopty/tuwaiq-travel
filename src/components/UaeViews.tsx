@@ -1,3 +1,4 @@
+import { PaymentMethods } from './PaymentMethods';
 import { EXPERIENCE_DETAILS, EXPERIENCE_GUIDE, HOTEL_DETAILS, HOTEL_GUIDE, type GuideSection, type UaeDetail } from '../data/uaeDetails';
 import { attractionBySlug, attractionsIn } from '../data/uaeAttractions';
 import { UAE_CATEGORIES, UAE_EMIRATES, UAE_HOTELS, type UaeCategory, type UaeHotel } from '../data/uaeExperiences';
@@ -144,6 +145,7 @@ function DetailBody({ detail, subject, buttonLabel, items }: { detail: UaeDetail
         <BookingContactButton subject={subject} label={buttonLabel} className={BUTTON} />
         <span className="text-sm font-semibold text-[#111318]">{detail.closed ? 'We reply with what is open' : 'Price on request'}</span>
       </div>
+      <PaymentMethods compact />
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-[#111318]">Common questions</h2>
         {detail.faqs.map((f) => (

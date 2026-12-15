@@ -1,3 +1,4 @@
+import { PAYMENT_COPY, PAYMENT_NAMES } from '../data/payments';
 import { COMPANY, SITE_URL, FEATURE_FLAGS } from '../data/siteConfig';
 import type { TravelPackage, PackageFaq } from '../data/packages';
 import type { ServiceItem } from '../data/services';
@@ -29,6 +30,10 @@ export function buildTravelAgencySchema(): Record<string, unknown> {
     '@type': 'TravelAgency',
     '@id': `${SITE_URL}/#organization`,
     name: COMPANY.legalName,
+    description: PAYMENT_COPY.en.summary + ' ' + PAYMENT_COPY.en.terms,
+    paymentAccepted: PAYMENT_NAMES.join(', '),
+    acceptedPaymentMethod: [...PAYMENT_NAMES],
+    currenciesAccepted: 'AED',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}${COMPANY.logos.square}`,
     image: `${SITE_URL}/images/hero/dubai-skyline-twilight.webp`,
@@ -110,6 +115,7 @@ export function buildPackageSchema(pkg: TravelPackage): Record<string, unknown> 
   const isDeparted = pkg.category === 'national-day' && FEATURE_FLAGS.nationalDayDeparted;
   const offer: Record<string, unknown> = {
     '@type': 'Offer',
+    acceptedPaymentMethod: [...PAYMENT_NAMES],
     priceCurrency: 'AED',
     price: String(pkg.priceAed),
     availability: isDeparted

@@ -1,3 +1,4 @@
+import { PaymentMethods } from './PaymentMethods';
 import { useId, useState } from 'react';
 import { ArrowUpRight, CalendarDays, Car, ChevronDown, MessageCircle, Phone, Users } from 'lucide-react';
 import { COMPANY, WHATSAPP_GREETING } from '../data/siteConfig';
@@ -31,5 +32,6 @@ export function WhatsAppEnquiryBuilder({defaultSubject,contextLabel='What are yo
   <details className="enquiry-extras" open={defaultCarRental||undefined}><summary>Anything else? <span>Optional</span><ChevronDown aria-hidden="true" /></summary><div><label htmlFor={`${id}-notes`}>What would make it your kind of trip?</label><textarea id={`${id}-notes`} value={notes} onChange={event=>setNotes(event.target.value)} placeholder="Your budget, hotel style or any questions" rows={2} maxLength={1600} /><label className="enquiry-car"><input type="checkbox" checked={car} onChange={event=>setCar(event.target.checked)} /><Car aria-hidden="true" /><span>Add a UAE car or chauffeur<small>Through Najd Rent a Car</small></span></label></div></details>
   <a href={href} target="_blank" rel="noopener noreferrer" className="enquiry-send" data-lead-source="quote-form" data-lead-subject={subject} data-lead-timeframe={dates.trim()} data-lead-travellers={travellers} data-lead-notes={[notes.trim(),car?'Also needs a UAE car or chauffeur (Najd Rent a Car)':''].filter(Boolean).join('. ')}><span>Request a quote</span><ArrowUpRight aria-hidden="true" /></a>
   <p className="enquiry-footnote">Submit your contact details, then message or call us. Your consultant will confirm availability and the final price.</p>
+  <PaymentMethods compact dark={darkSurface} />
  </div>;
 }

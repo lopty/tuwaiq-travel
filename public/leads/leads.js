@@ -285,6 +285,16 @@
       privacy
     );
 
+    // Reuse the server-rendered payment information for every Tuwaiq booking.
+    if (C.site === 'tuwaiq') {
+      var paymentInfo = document.querySelector('[data-payment-methods]');
+      if (paymentInfo) {
+        var paymentCopy = paymentInfo.cloneNode(true);
+        paymentCopy.className = 'payment-methods payment-methods--compact sl-payments';
+        form.append(paymentCopy);
+      }
+    }
+
     var arrow = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var done = el('div', { class: 'sl-done', hidden: '' }, [
       el('span', { class: 'sl-eyebrow', text: t('THANK YOU') }),

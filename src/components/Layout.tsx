@@ -1,3 +1,4 @@
+import { PaymentMethods } from './PaymentMethods';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Briefcase, Compass, Home, Phone, Tag, MapPin, Mail, Instagram, Facebook, Menu, X } from 'lucide-react';
@@ -201,6 +202,8 @@ export function Layout({ currentPath, hideBottomNav = false, children }: LayoutP
               </ul>
             </div>
           </div>
+
+          <div className="footer-payment-methods"><PaymentMethods dark /></div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/70">
             <p>&copy; 2026 {COMPANY.legalName}. Business Bay, Dubai, United Arab Emirates. <a href="/photo-credits/" className="underline hover:text-white">Photo credits</a> · <a href="/privacy/" className="underline hover:text-white">Privacy</a></p>

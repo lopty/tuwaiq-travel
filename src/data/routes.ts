@@ -1,3 +1,4 @@
+import { PAYMENT_FAQS } from './payments';
 import { ATTRACTIONS, attractionBySlug } from './uaeAttractions';
 import { AR_CATEGORIES, AR_HOTELS, AR_SAUDI } from './uaeArabic';
 import { EXPERIENCE_DETAILS, HOTEL_DETAILS } from './uaeDetails';
@@ -146,7 +147,7 @@ export const TRUST_PAGES: Record<
   'how-booking-works': {
     url: '/how-booking-works/',
     title: 'How Booking Works in 4 Steps | Tuwaiq Travel Dubai',
-    description: 'See how Tuwaiq Travel plans and books your holiday in four direct steps from WhatsApp enquiry to confirmed itinerary and on-trip support.',
+    description: 'Book with Tuwaiq Travel in Dubai. Learn how booking works and pay with Tabby, Tamara, Visa or Mastercard. Eligibility and provider terms apply.',
     h1: 'How Booking Works at Tuwaiq Travel',
     image: '/images/services/flights.webp',
     imageAlt: 'Commercial aircraft wing gliding above soft sunlit clouds',
@@ -283,7 +284,7 @@ function resolveEnglish(path: string): ResolvedRoute {
       meta: {
         path: '/',
         title: 'Tuwaiq Travel Dubai | Bespoke & VIP Travel Agency',
-        description: 'Bespoke and VIP travel, curated in Dubai since 2014. Holidays, hotels, flights, visas, concierge and chauffeur-driven cars by Tuwaiq Travel.',
+        description: 'Dubai holidays, hotels, flights and VIP travel with Tuwaiq Travel. Pay with Tabby, Tamara, Visa or Mastercard. Eligibility and provider terms apply.',
         image: '/images/hero/dubai-skyline-twilight.webp',
         imageAlt: 'Dubai skyline at sunset with Burj Khalifa overlooking Business Bay',
         breadcrumbs: [{ name: 'Home', url: '/' }],
@@ -549,7 +550,7 @@ function resolveEnglish(path: string): ResolvedRoute {
           image: info.image,
           imageAlt: info.imageAlt,
           breadcrumbs,
-          schemas: [buildTravelAgencySchema(), buildBreadcrumbSchema(breadcrumbs)],
+          schemas: [buildTravelAgencySchema(), buildBreadcrumbSchema(breadcrumbs), ...(slug === 'how-booking-works' ? [buildFaqSchema(PAYMENT_FAQS)] : [])],
         },
       };
     }

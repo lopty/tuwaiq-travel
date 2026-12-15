@@ -1,3 +1,4 @@
+import { PAYMENT_COPY, PAYMENT_NAMES } from '../src/data/payments';
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
@@ -105,6 +106,12 @@ async function prerender() {
     `- Instagram: ${COMPANY.social.instagram}`,
     `- Facebook: ${COMPANY.social.facebook}`,
     `- Mobility Sister Company: Najd Rent a Car (https://najdrentacar.com)`,
+    '',
+    '## Booking Payments',
+    `- Accepted payment methods: ${PAYMENT_NAMES.join(', ')}.`,
+    `- ${PAYMENT_COPY.en.terms}`,
+    '- Bookings start with an enquiry. The consultant confirms availability, the final quote and payment arrangements; the website does not take payment at enquiry.',
+    `- Booking and payment details: ${SITE_URL}/how-booking-works/#payment-options`,
     '',
     '## Trade Licence',
     `- Licence No. ${COMPANY.verification.licenceNumber}, issued by the ${COMPANY.verification.issuingAuthority}`,

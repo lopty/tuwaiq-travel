@@ -1,3 +1,4 @@
+import { PaymentMethods } from './PaymentMethods';
 import type { ReactNode } from 'react';
 import { AR_CATEGORIES, AR_EXPERIENCE_GUIDE, AR_HOTELS, AR_HOTEL_GUIDE, AR_SAUDI, type ArEntry } from '../data/uaeArabic';
 import type { GuideSection, UaeDetail } from '../data/uaeDetails';
@@ -35,6 +36,7 @@ function ArLayout({ english, children }: { english: string; children: ReactNode 
       </header>
       <main className="flex-1">{children}</main>
       <footer className="bg-[#0E0F12] text-white/85 mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8"><PaymentMethods lang="ar" dark /></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-3 text-sm">
           <p>طويق للسفر والسياحة، شركة من مجموعة الباسل، دبي.</p>
           <p dir="ltr" className="text-right">{COMPANY.address.full}</p>
@@ -182,6 +184,7 @@ function Detail({ detail, subject, button, items }: { detail: UaeDetail; subject
         <BookingContactButton subject={subject} label={button} className={BUTTON} />
         <span className="text-sm font-semibold">{detail.closed ? 'نرد عليك بالمتاح حالياً' : PRICE}</span>
       </div>
+      <PaymentMethods lang="ar" compact />
       <Questions faqs={detail.faqs} />
     </div>
   );
@@ -237,6 +240,7 @@ export function ArSaudiView({ breadcrumbs }: { breadcrumbs: BreadcrumbItem[] }) 
           <a href="/ar/luxury-hotels-uae/" className={MORE}>الفنادق الفاخرة</a>
           <a href="/ar/uae-experiences/" className={MORE}>الجولات والأنشطة</a>
         </div>
+        <PaymentMethods lang="ar" compact />
         <Questions faqs={AR_SAUDI.faqs} />
       </section>
     </ArLayout>

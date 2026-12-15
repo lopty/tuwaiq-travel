@@ -1,3 +1,4 @@
+import { PaymentMethods } from './PaymentMethods';
 import { useState } from 'react';
 import { ArrowRight, Briefcase, CalendarDays, Car, ExternalLink, KeyRound, MapPin, ShieldCheck, Star, Users } from 'lucide-react';
 import { Layout } from './Layout';
@@ -44,6 +45,7 @@ export function CarRentalView({ page, breadcrumbs }: { page: BuyerQueryPage; bre
               </a>
             </div>
           </div>
+          <div className="mt-7 max-w-xl"><PaymentMethods dark compact /></div>
           <dl className="mt-12 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/15 max-w-4xl">
             {[
               ['Fleet', `${NAJD.fleetSize} cars`],
