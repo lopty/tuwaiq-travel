@@ -17,7 +17,39 @@ const IMG = {
   desert: { image: '/images/uae/desert-safari.webp', imageWidth: 960, imageHeight: 640, imageAlt: 'Four-wheel drive on a sand dune at sunset' },
   parks: { image: '/images/uae/theme-parks.webp', imageWidth: 960, imageHeight: 640, imageAlt: 'Classic blue sports car on display at Ferrari World Abu Dhabi' },
   car: { image: '/images/services/tourist-car-rental.webp', imageWidth: 1440, imageHeight: 1280, imageAlt: 'Executive black car interior ready for an airport or intercity chauffeur transfer' },
+  skyline: { image: '/images/hero/dubai-skyline-twilight.webp', imageWidth: 1800, imageHeight: 1012, imageAlt: 'Dubai skyline at twilight' },
+  palm: { image: '/images/hero/palm-jumeirah-aerial.webp', imageWidth: 2000, imageHeight: 1082, imageAlt: 'Aerial view of Palm Jumeirah' },
+  aerial: { image: '/images/hero/burj-al-arab-aerial.webp', imageWidth: 1800, imageHeight: 1008, imageAlt: 'Aerial view of Burj Al Arab' },
+  arabNight: { image: '/images/hotels/burj-al-arab-night.webp', imageWidth: 1600, imageHeight: 1063, imageAlt: 'Burj Al Arab at night' },
+  atlantisPalm: { image: '/images/hotels/atlantis-the-palm.webp', imageWidth: 1600, imageHeight: 1200, imageAlt: 'Atlantis The Palm resort on Palm Jumeirah, Dubai' },
+  dhowHero: { image: '/images/uae/dhow-cruises.webp', imageWidth: 960, imageHeight: 640, imageAlt: 'Dubai Marina towers seen from the water' },
+  eventsHero: { image: '/images/uae/events.webp', imageWidth: 960, imageHeight: 640, imageAlt: 'Coca-Cola Arena in Dubai lit red at night' },
+  waterHero: { image: '/images/uae/water-parks.webp', imageWidth: 960, imageHeight: 640, imageAlt: 'Slides and pools at Aquaventure on Palm Jumeirah' },
   vip: { image: '/images/services/vip-concierge.webp', imageWidth: 1381, imageHeight: 1228, imageAlt: 'Private executive jet parked on tarmac at sunrise' },
+};
+
+const U = (name: string, alt: string, caption: string) => ({ image: '/images/uae/' + name + '.webp', width: 960, height: 640, alt, caption });
+const GAL = {
+  desert: U('desert-safari', 'Four-wheel drive on a sand dune at sunset', 'Desert evenings with hotel pickup'),
+  abuDhabi: U('abu-dhabi', 'Palm-lined walkway towards Sheikh Zayed Grand Mosque', 'Abu Dhabi and the Grand Mosque'),
+  emiratesPalace: U('emirates-palace', 'Gilded interior galleries of Emirates Palace', 'Abu Dhabi landmarks'),
+  yachts: U('yachts', 'Motor yachts moored in front of Burj Al Arab', 'Private yacht evenings'),
+  city: U('city-tours', 'Old watchtower in the Al Fahidi district of Dubai', 'Old Dubai on a private city tour'),
+  dining: U('dining', 'Gilded entrance hall inside a Dubai hotel', 'Hotels and dining'),
+  burj: U('burj-khalifa-views', 'Burj Khalifa above the Dubai skyline', 'Timed Burj Khalifa entry'),
+  parks: U('theme-parks', 'Classic blue sports car on display at Ferrari World Abu Dhabi', 'Theme park days'),
+  waterParks: U('water-parks', 'Slides and pools at Aquaventure on Palm Jumeirah', 'Water parks for the children'),
+  dhow: U('dhow-cruises', 'Dubai Marina towers seen from the water', 'Dhow dinners on the water'),
+  culture: U('culture', 'Museum of the Future among Dubai office towers', 'Museums and landmarks'),
+  burjAlArab: U('burj-al-arab', 'Burj Al Arab lit at night behind palm trees', 'Dubai at night'),
+  atlantis: U('atlantis-the-royal', 'Stacked towers of Atlantis The Royal on Palm Jumeirah', 'Resorts on Palm Jumeirah'),
+  rak: U('ras-al-khaimah', 'Jebel Jais mountain under a wide sky', 'Jebel Jais in Ras Al Khaimah'),
+  qasr: U('qasr-al-sarab-area', 'Red dunes of the Liwa desert', 'Dunes of the Liwa desert'),
+  events: U('events', 'Coca-Cola Arena in Dubai lit red at night', 'Events and shows'),
+  transfers: U('transfers', 'Passenger aircraft at a Dubai airport gate', 'Airport pickups'),
+  heli: U('helicopter-balloon', 'Red helicopter on a helipad at JBR', 'Dubai from the air'),
+  beach: U('water-activities', 'Palm Jumeirah beachfront seen from the sea', 'Beach and water days'),
+  alMaha: U('al-maha', 'Desert resort among trees, seen from the air', 'Desert resorts'),
 };
 
 type Faq = [string, string];
@@ -25,7 +57,7 @@ type Body = [string, ...string[]];
 
 const page = (o: {
   slug: string; query: string; category: string; seoTitle: string; seoDescription: string; h1: string; intro: string;
-  body: Body[]; services: string[]; guides: string[]; subject: string; img: keyof typeof IMG; faqs: Faq[]; list?: Record<number, string[]>;
+  body: Body[]; services: string[]; guides: string[]; subject: string; img: keyof typeof IMG; gal: (keyof typeof GAL)[]; faqs: Faq[]; list?: Record<number, string[]>;
 }): BuyerQueryPage => ({
   slug: o.slug,
   url: `/${o.slug}/`,
@@ -44,6 +76,8 @@ const page = (o: {
   whatsappSubject: o.subject,
   defaultDirection: 'Inbound to UAE / Dubai',
   ...IMG[o.img],
+  gallery: o.gal.map((k) => GAL[k]).map((g) => ({ image: g.image, width: g.width, height: g.height, alt: g.alt, caption: g.caption })),
+  showExperts: true,
   faqs: o.faqs.map(([question, answer]) => ({ question, answer })),
 });
 
@@ -66,7 +100,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     list: { 2: ['Hotel rooms in the district you prefer, from city hotels to resorts.', 'Visit visa support, checked against the current rules at the time of your enquiry.', 'Airport pickup, private drivers and Najd Rent a Car vehicles for self-drive or chauffeur days.', 'Desert safari, dhow dinner, yacht charter, city tours and timed attraction tickets.', 'Day trips to Abu Dhabi and Ras Al Khaimah.'] },
     services: ['hotel-bookings', 'visa-services', 'tourist-car-rental', 'attraction-tickets'],
     guides: ['uae-visit-visa-and-evisa-checklist', 'how-to-choose-a-travel-agency-in-dubai'],
-    subject: 'UAE Inbound Tour Operator Enquiry', img: 'transfers',
+    subject: 'UAE Inbound Tour Operator Enquiry', img: 'skyline', gal: ['desert', 'abuDhabi', 'yachts'],
     faqs: [
       ['What is an inbound tour operator?', 'A company that plans and runs trips for visitors coming into a country, including hotels, transport, guides and activities.'],
       ['Is Tuwaiq Travel licensed in Dubai?', 'Yes. The licence is number 713611, issued by the Department of Economy and Tourism, Dubai, for In Bound Tour Operator activity.'],
@@ -91,7 +125,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['vip-concierge', 'hotel-bookings', 'city-tours', 'tourist-car-rental'],
     guides: ['how-to-choose-a-travel-agency-in-dubai', 'dubai-stopover-and-airport-transfer-guide'],
-    subject: 'Speak With a UAE Tour Expert', img: 'vip',
+    subject: 'Speak With a UAE Tour Expert', img: 'aerial', gal: ['city', 'dining', 'burj'],
     faqs: [
       ['Who founded Tuwaiq Travel?', 'Basel Al Kasem founded Tuwaiq Travel & Tourism in 2014. He is the CEO of Al Basel Group.'],
       ['Who handles VIP guests?', 'The VIP desk is led by Omar Al Kasem, who has more than 15 years of experience with GCC distinguished families and executives.'],
@@ -116,7 +150,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['holiday-packages', 'hotel-bookings', 'desert-safari', 'city-tours'],
     guides: ['dubai-desert-safari-morning-vs-evening-vs-overnight', 'dubai-stopover-and-airport-transfer-guide'],
-    subject: 'UAE Tour Package Enquiry', img: 'city',
+    subject: 'UAE Tour Package Enquiry', img: 'burj', gal: ['desert', 'parks', 'dhow'],
     faqs: [
       ['What is included in a UAE tour package?', 'A written plan lists the hotel, transfers and each tour. What is included is stated per package.'],
       ['Can I change the days?', 'Yes. Tell us what you want to add or remove before we confirm.'],
@@ -141,7 +175,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['theme-water-parks', 'desert-safari', 'city-tours', 'hotel-bookings'],
     guides: ['dubai-desert-safari-morning-vs-evening-vs-overnight', 'dhow-cruise-dubai-marina-vs-dubai-creek'],
-    subject: 'Dubai Family Tour Enquiry', img: 'parks',
+    subject: 'Dubai Family Tour Enquiry', img: 'waterHero', gal: ['parks', 'desert', 'beach'],
     faqs: [
       ['Is Dubai good for a family holiday?', 'Yes. There are theme parks, water parks, beaches, museums and calm evening activities for different ages.'],
       ['Can we do a desert safari with small children?', 'Yes. Ask for a private 4x4 with gentle driving so the ride suits young children and older relatives.'],
@@ -166,7 +200,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['hotel-bookings', 'yacht-charters', 'cruises-dhow-dinners', 'tourist-car-rental'],
     guides: ['private-yacht-charter-dubai-planning-guide', 'dhow-cruise-dubai-marina-vs-dubai-creek'],
-    subject: 'Dubai Honeymoon Package Enquiry', img: 'yachts',
+    subject: 'Dubai Honeymoon Package Enquiry', img: 'yachts', gal: ['dining', 'burjAlArab', 'dhow'],
     faqs: [
       ['Can we book a private dinner in the desert?', 'Ask for a private desert dinner when you enquire, and we confirm the options for your dates.'],
       ['Can we add a yacht evening?', 'Yes. A private yacht charter can be added to any stay.'],
@@ -192,7 +226,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     list: { 1: ['Al Fahidi historic district, the Creek and the souks.', 'Jumeirah Beach, Palm Jumeirah and Downtown Dubai.', 'Timed entry to the Burj Khalifa, Dubai Frame or Museum of the Future.', 'A desert sunset in a private 4x4.', 'A long lunch on your own timing.'] },
     services: ['city-tours', 'attraction-tickets', 'airport-transfers', 'tourist-car-rental'],
     guides: ['clear-tour-pickup-instructions-vehicles-meeting-points-and-signs', 'dubai-stopover-and-airport-transfer-guide'],
-    subject: 'Private Tour Guide Dubai Enquiry', img: 'culture',
+    subject: 'Private Tour Guide Dubai Enquiry', img: 'city', gal: ['culture', 'burj', 'desert'],
     faqs: [
       ['Can I book a private guide for one day?', 'Yes. Half day and full day private tours are available.'],
       ['Can the tour start from the airport?', 'Yes. Layover tours with luggage in a private vehicle are a popular option.'],
@@ -217,7 +251,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['vip-concierge', 'yacht-charters', 'hotel-bookings', 'tourist-car-rental'],
     guides: ['private-yacht-charter-dubai-planning-guide', 'dubai-stopover-and-airport-transfer-guide'],
-    subject: 'Luxury UAE Tour Enquiry', img: 'dining',
+    subject: 'Luxury UAE Tour Enquiry', img: 'arabNight', gal: ['emiratesPalace', 'atlantis', 'yachts'],
     faqs: [
       ['Who leads the VIP desk?', 'Omar Al Kasem, with more than 15 years of experience supporting GCC distinguished families and executives.'],
       ['Can you arrange a chauffeur at the airport?', 'Yes. Meet and greet and chauffeured cars can be arranged.'],
@@ -242,7 +276,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['city-tours', 'attraction-tickets', 'tourist-car-rental', 'airport-transfers'],
     guides: ['dubai-stopover-and-airport-transfer-guide', 'uae-visit-visa-and-evisa-checklist'],
-    subject: 'Abu Dhabi Day Tour Enquiry', img: 'abuDhabi',
+    subject: 'Abu Dhabi Day Tour Enquiry', img: 'abuDhabi', gal: ['emiratesPalace', 'parks', 'culture'],
     faqs: [
       ['Can I visit Abu Dhabi in one day from Dubai?', 'Yes. Choose two or three stops so the day stays comfortable.'],
       ['What should I wear to the Grand Mosque?', 'Dress modestly, with covered arms and legs, and a scarf for women.'],
@@ -267,7 +301,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['city-tours', 'tourist-car-rental', 'attraction-tickets', 'hotel-bookings'],
     guides: ['dubai-stopover-and-airport-transfer-guide', 'dubai-desert-safari-morning-vs-evening-vs-overnight'],
-    subject: 'Dubai Day Trip Enquiry', img: 'rak',
+    subject: 'Dubai Day Trip Enquiry', img: 'rak', gal: ['abuDhabi', 'qasr', 'alMaha'],
     faqs: [
       ['Which day trip is best for first time visitors?', 'Abu Dhabi is the most common first day trip.'],
       ['Can I visit Ras Al Khaimah in a day?', 'Yes, and many visitors add a night in a mountain hotel.'],
@@ -292,7 +326,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['holiday-packages', 'hotel-bookings', 'events-shows', 'visa-services'],
     guides: ['clear-tour-pickup-instructions-vehicles-meeting-points-and-signs', 'uae-visit-visa-and-evisa-checklist'],
-    subject: 'UAE Group Tour Enquiry', img: 'transfers',
+    subject: 'UAE Group Tour Enquiry', img: 'eventsHero', gal: ['transfers', 'dhow', 'desert'],
     faqs: [
       ['How many people count as a group?', 'Send your group size and we tell you how it is quoted.'],
       ['Can you arrange coach transfers?', 'Yes. Group coach transfers are part of the corporate desk.'],
@@ -317,7 +351,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['city-tours', 'desert-safari', 'attraction-tickets', 'hotel-bookings'],
     guides: ['dubai-desert-safari-morning-vs-evening-vs-overnight', 'dubai-stopover-and-airport-transfer-guide'],
-    subject: 'Dubai Itinerary Enquiry', img: 'burj',
+    subject: 'Dubai Itinerary Enquiry', img: 'palm', gal: ['city', 'burj', 'heli'],
     faqs: [
       ['How many days do I need in Dubai?', 'Three days cover the highlights and five days add Abu Dhabi and a free day.'],
       ['What should I book first?', 'Timed tickets for the Burj Khalifa and your desert evening, since they depend on the date.'],
@@ -342,7 +376,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['hotel-bookings', 'desert-safari', 'theme-water-parks', 'tourist-car-rental'],
     guides: ['best-time-to-visit-our-16-destinations', 'uae-national-day-getaways-2026-planning-guide'],
-    subject: 'Best Time to Visit Dubai Enquiry', img: 'desert',
+    subject: 'Best Time to Visit Dubai Enquiry', img: 'desert', gal: ['beach', 'waterParks', 'burjAlArab'],
     faqs: [
       ['When is the peak season in Dubai?', 'The cooler months from November to March.'],
       ['Is summer a bad time to visit?', 'It is hot, but indoor attractions, pools and evenings make it workable and often quieter.'],
@@ -367,7 +401,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['tourist-car-rental', 'airport-transfers', 'city-tours', 'vip-concierge'],
     guides: ['clear-tour-pickup-instructions-vehicles-meeting-points-and-signs', 'dubai-stopover-and-airport-transfer-guide'],
-    subject: 'Dubai Car and Driver Tour Enquiry', img: 'car',
+    subject: 'Dubai Car and Driver Tour Enquiry', img: 'car', gal: ['transfers', 'city', 'abuDhabi'],
     faqs: [
       ['Can I book a driver for a few hours?', 'Yes. Tell us the hours and stops.'],
       ['Can I rent a car without a driver?', 'Yes. Najd Rent a Car offers self drive cars.'],
@@ -393,7 +427,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['visa-services', 'airport-transfers', 'hotel-bookings', 'city-tours'],
     guides: ['uae-visit-visa-and-evisa-checklist', 'how-to-choose-a-travel-agency-in-dubai'],
-    subject: 'First Trip to Dubai Questions', img: 'transfers',
+    subject: 'First Trip to Dubai Questions', img: 'transfers', gal: ['city', 'dining', 'desert'],
     faqs: [
       ['Is Dubai safe for tourists?', 'Dubai receives visitors from all over the world. Follow local rules, keep your documents with you and ask your guide if you are unsure.'],
       ['Do I need a visa for Dubai?', 'It depends on your passport. Check the current rules with our visa desk.'],
@@ -417,7 +451,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['yacht-charters', 'cruises-dhow-dinners', 'hotel-bookings', 'tourist-car-rental'],
     guides: ['private-yacht-charter-dubai-planning-guide', 'dhow-cruise-dubai-marina-vs-dubai-creek'],
-    subject: 'Dubai Birthday Trip Enquiry', img: 'yachts',
+    subject: 'Dubai Birthday Trip Enquiry', img: 'dhowHero', gal: ['yachts', 'dining', 'events'],
     faqs: [
       ['Can you book a yacht for a birthday?', 'Yes. Tell us the date and the number of guests.'],
       ['Can you arrange a desert dinner for a group?', 'Yes. We confirm the options for your dates.'],
@@ -441,7 +475,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['yacht-charters', 'hotel-bookings', 'vip-concierge', 'tourist-car-rental'],
     guides: ['private-yacht-charter-dubai-planning-guide', 'maldives-honeymoon-planning-from-dubai'],
-    subject: 'Dubai Anniversary or Proposal Enquiry', img: 'dining',
+    subject: 'Dubai Anniversary or Proposal Enquiry', img: 'dining', gal: ['yachts', 'burjAlArab', 'alMaha'],
     faqs: [
       ['Can you plan a proposal on a yacht?', 'Yes. Tell us the date and we confirm the options.'],
       ['Can we add a photographer?', 'Ask us when you enquire and we confirm what we can arrange.'],
@@ -465,7 +499,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['city-tours', 'cruises-dhow-dinners', 'hotel-bookings', 'airport-transfers'],
     guides: ['dubai-desert-safari-morning-vs-evening-vs-overnight', 'dubai-stopover-and-airport-transfer-guide'],
-    subject: 'Dubai Tour for Parents Enquiry', img: 'city',
+    subject: 'Dubai Tour for Parents Enquiry', img: 'culture', gal: ['city', 'dhow', 'desert'],
     faqs: [
       ['Can older travellers do a desert safari?', 'Yes. Ask for a private 4x4 with gentle driving.'],
       ['Can you arrange wheelchair access?', 'Tell us the need and we confirm what each hotel and tour can provide.'],
@@ -489,7 +523,7 @@ export const INBOUND_PAGES: BuyerQueryPage[] = [
     ],
     services: ['hotel-bookings', 'yacht-charters', 'theme-water-parks', 'tourist-car-rental'],
     guides: ['uae-national-day-getaways-2026-planning-guide', 'dhow-cruise-dubai-marina-vs-dubai-creek'],
-    subject: 'UAE Staycation Enquiry', img: 'rak',
+    subject: 'UAE Staycation Enquiry', img: 'atlantisPalm', gal: ['rak', 'beach', 'yachts'],
     faqs: [
       ['Do you plan trips inside the UAE for residents?', 'Yes. Hotels, experiences and cars are planned for residents.'],
       ['Can you book Ras Al Khaimah?', 'Yes. We include Jebel Jais mountain stays.'],

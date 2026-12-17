@@ -7,7 +7,8 @@ import { Breadcrumbs, FaqSection, GuideCard, PackageCard, StatChips } from './Ca
 import { CountryFlag } from './CountryFlag';
 import { WhatsAppEnquiryBuilder } from './WhatsAppEnquiryBuilder';
 import { ArticleBody } from './ArticleBody';
-import { COMPANY, FEATURE_FLAGS, HOTEL_SHOWCASE, whatsAppUrl } from '../data/siteConfig';
+import { COMPANY, FEATURE_FLAGS, HOTEL_SHOWCASE, LEADERSHIP, whatsAppUrl } from '../data/siteConfig';
+import { LEADER_PHOTOS } from '../data/trustMedia';
 import { getActivePackages } from '../data/routes';
 import type { BreadcrumbItem } from '../lib/seo';
 import type { TravelPackage } from '../data/packages';
@@ -218,6 +219,12 @@ export function ServiceDetailView({
   );
 }
 
+const EXPERT_NOTES: Record<string, string> = {
+  'Basel Al Kasem': 'Founder. Eight years in business development at Burj Al Arab before building Al Basel Group.',
+  'Omar Al Kasem': 'Leads the VIP desk, with 15+ years serving GCC families and distinguished guests.',
+  'Ahmed Mohsen': 'Your contact for company travel, groups and agency partnerships, with a direct WhatsApp desk.',
+};
+
 export function BuyerQueryView({
   page,
   breadcrumbs,
@@ -268,9 +275,63 @@ export function BuyerQueryView({
             <a href="/ar/saudi-travellers-dubai/" lang="ar" hrefLang="ar" className="inline-block mt-3 text-sm font-semibold underline">العربية</a>
           )}
 
+
+          {page.gallery && page.gallery.length > 0 && (
+            <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-3">
+              {page.gallery.map((g, i) => (
+                <figure key={g.image} className={`relative overflow-hidden rounded-2xl bg-[#0E0F12] ${i === 0 ? 'col-span-2 md:col-span-2 md:row-span-2' : ''}`}>
+                  <img src={g.image} alt={g.alt} width={g.width} height={g.height} loading="lazy" className="w-full h-full object-cover aspect-[3/2] md:aspect-auto md:min-h-[150px]" />
+                  <figcaption className="absolute inset-x-0 bottom-0 px-3 py-2 text-xs font-medium text-white bg-gradient-to-t from-black/70 to-transparent">{g.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+
+          {page.defaultDirection === 'Inbound to UAE / Dubai' && (
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {[
+                ['Licensed inbound operator', 'Dubai licence ' + COMPANY.verification.licenceNumber],
+                ['Planning visitors since 2014', 'Office on Marasi Drive, Business Bay'],
+                ['One team, one plan', 'Hotel, tours, transfers and cars'],
+              ].map(([t, d]) => (
+                <div key={t} className="rounded-2xl bg-[#0E0F12] text-white px-5 py-4">
+                  <p className="text-sm font-semibold">{t}</p>
+                  <p className="mt-1 text-xs text-white/70">{d}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
           <div className="mt-12">
             <ArticleBody sections={page.bodySections} />
           </div>
+
+          {page.showExperts && (
+            <section className="pt-12 mt-12 border-t border-[#ECEEF2]">
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#111318]">Meet your UAE tour experts</h2>
+              <p className="mt-2 text-sm text-[#5B6170]">The people who plan and look after visitors, VIP guests and groups at Tuwaiq Travel.</p>
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+                {LEADERSHIP.filter((l) => ['Basel Al Kasem', 'Omar Al Kasem', 'Ahmed Mohsen'].includes(l.name)).map((l) => {
+                  const photo = LEADER_PHOTOS[l.name];
+                  return (
+                    <article key={l.name} className="rounded-[22px] border border-[#ECEEF2] bg-white overflow-hidden shadow-[0_10px_30px_rgba(27,23,24,0.06)]">
+                      {photo && <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="w-full aspect-square object-cover object-top" />}
+                      <div className="p-5">
+                        <h3 className="text-lg font-semibold text-[#111318]">{l.name}</h3>
+                        <p className="text-sm font-medium text-[#C31A20]">{l.role}</p>
+                        <p className="mt-3 text-sm text-[#2F3440] leading-relaxed">{EXPERT_NOTES[l.name]}</p>
+                        <ul className="mt-3 space-y-1.5 text-sm text-[#2F3440]">
+                          {l.highlights.map((h) => (
+                            <li key={h} className="flex gap-2"><Check className="w-4 h-4 mt-0.5 shrink-0 text-[#118444]" aria-hidden="true" /><span>{h}</span></li>
+                          ))}
+                        </ul>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
           {page.defaultDirection === 'Inbound to UAE / Dubai' && (
             <section className="pt-12 mt-12 border-t border-[#ECEEF2]">

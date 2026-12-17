@@ -23,6 +23,10 @@ export interface BuyerQueryPage {
   imageWidth: number;
   imageHeight: number;
   imageAlt: string;
+  /** Extra photos shown under the intro. */
+  gallery?: { image: string; width: number; height: number; alt: string; caption: string }[];
+  /** Show the three named tour experts with photos and profiles. */
+  showExperts?: boolean;
   faqs: PackageFaq[];
 }
 
