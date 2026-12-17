@@ -9,6 +9,7 @@ import { GENERAL_PACKAGES, NATIONAL_DAY_OFFERS, UMRAH_PACKAGES, type TravelPacka
 import { DESTINATIONS, type DestinationItem } from './destinations';
 import { SERVICES, type ServiceItem } from './services';
 import { BUYER_QUERY_PAGES, type BuyerQueryPage } from './buyerPages';
+import { INBOUND_PAGES } from './inboundPages';
 import { GUIDES, type GuideArticle } from './guides';
 import {
   buildArticleSchema,
@@ -29,7 +30,7 @@ export function getActivePackages(): TravelPackage[] {
 }
 
 export function getActiveBuyerPages(): BuyerQueryPage[] {
-  return BUYER_QUERY_PAGES.filter((p) => !p.requiresUmrahFlag || FEATURE_FLAGS.enableUmrahPages);
+  return [...BUYER_QUERY_PAGES, ...INBOUND_PAGES].filter((p) => !p.requiresUmrahFlag || FEATURE_FLAGS.enableUmrahPages);
 }
 
 export type ResolvedRoute =
